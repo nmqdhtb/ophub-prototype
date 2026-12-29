@@ -31,6 +31,12 @@ const routes={
  window.scrollTo(0,0);
  await new Promise(requestAnimationFrame);
  const issues=[];
+ const nav=document.querySelector('header nav');
+ if(innerWidth>820 && nav){
+   const buttons=[...nav.querySelectorAll('button')].map(b=>b.getBoundingClientRect());
+   if(buttons.length!==5||buttons.some((b,i)=>i && b.top<buttons[i-1].bottom))issues.push('vertical navigation');
+   if(nav.getBoundingClientRect().right>document.querySelector('main').getBoundingClientRect().left+1)issues.push('sidebar overlap');
+ }
  for(const el of document.querySelectorAll('main .oh-row,main .oh-card,main .oh-stack,main .oh-summary,main .oh-thumb,main .oh-badge')){
    const r=el.getBoundingClientRect();
    if(!r.width||!r.height)continue;

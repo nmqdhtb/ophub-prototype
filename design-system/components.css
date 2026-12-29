@@ -541,3 +541,43 @@ button.oh-item-cover img{object-position:center 44%}
 :root[data-palette=classic] .oh-card.oh-band>h2>.oh-icon,
 :root[data-palette=classic] .oh-card.oh-band .panel-title svg:first-child{color:var(--oh-semantic-text-link)}
 :root[data-palette=classic] .oh-placeholder{background:var(--oh-bg)}
+
+/* AppShell sidebar. Without dock the preview stays inside its container. */
+@media (min-width:821px){
+  :root{--sidebar-width:calc(3 * var(--oh-semantic-space-x64))}
+  .oh-branded.oh-sidebar nav{
+    flex-direction:column;align-items:stretch;gap:var(--oh-semantic-space-x8);
+    width:var(--sidebar-width);max-width:100%;box-sizing:border-box;
+    padding:var(--oh-semantic-space-x16) var(--oh-semantic-space-x12);
+    background:var(--oh-component-nav-surface);border:0;border-radius:0
+  }
+  .oh-branded.oh-sidebar.oh-dock nav{
+    position:fixed;inset:0 auto 0 0;z-index:5;overflow-y:auto;
+    border-inline-end:var(--oh-semantic-stroke-divider) solid var(--oh-semantic-border-divider)
+  }
+  .oh-branded.oh-sidebar nav button,.oh-branded.oh-sidebar nav [data-section=messages]{
+    flex:none;flex-direction:row;justify-content:flex-start;gap:var(--oh-semantic-space-x8);
+    padding-inline:var(--oh-semantic-space-x12);border:0;border-radius:var(--oh-component-field-radius);
+    font-size:var(--oh-component-nav-size)
+  }
+  .oh-branded.oh-sidebar nav .oh-icon{display:block}
+  .oh-branded.oh-sidebar nav button:not([aria-current]):hover{background:var(--oh-semantic-surface-hover)}
+  .oh-branded.oh-sidebar nav button[aria-current]{background:var(--oh-component-nav-active);color:var(--oh-semantic-text-inverse)}
+}
+@media (min-width:821px) and (max-width:1259px){
+  :root{--sidebar-width:calc(var(--oh-semantic-space-x64) + var(--oh-semantic-space-x48))}
+  .oh-branded.oh-sidebar nav{padding-inline:var(--oh-semantic-space-x8)}
+  .oh-branded.oh-sidebar nav button,.oh-branded.oh-sidebar nav [data-section=messages]{
+    flex-direction:column;gap:var(--oh-semantic-space-x4);padding:var(--oh-semantic-space-x8) 0;
+    font-size:var(--oh-component-nav-mobile-size);line-height:var(--oh-semantic-type-label-line)
+  }
+}
+@media (min-width:821px){
+  @container discovery (max-width:850px){
+    .oh-tile.oh-inline-tile{
+      grid-template-columns:1fr;grid-template-rows:auto auto auto;justify-items:center;
+      gap:var(--oh-semantic-space-x4);padding:var(--oh-semantic-space-x8)
+    }
+    .oh-inline-tile .oh-thumb{grid-row:auto}
+  }
+}

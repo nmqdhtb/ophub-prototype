@@ -1285,7 +1285,7 @@ try{
   if(sessionStorage.getItem(paletteKey)==='fresh')root.dataset.palette='fresh';
 }catch{ /* Tab storage is optional for local previews. */ }
 function renderHeader(active,page){
-  $('#header').innerHTML=scenario==='expired'?'':ui('AppShell',{active,instance:page==='home'?'home-nav':null,current:hiring.admin?t('Quản trị','Admin'):hiring.user.grant?t('Đại diện','Representative'):hiring.moderator?t('Kiểm duyệt','Moderator'):hiring.role(),branded:true,palette:root.dataset.palette,initials:hiring.user.initials,dock:true,unread:peers.some(p=>p.unread)});
+  $('#header').innerHTML=scenario==='expired'?'':ui('AppShell',{active,instance:page==='home'?'home-nav':null,current:hiring.admin?t('Quản trị','Admin'):hiring.user.grant?t('Đại diện','Representative'):hiring.moderator?t('Kiểm duyệt','Moderator'):hiring.role(),branded:true,palette:root.dataset.palette,initials:hiring.user.initials,dock:true,sidebar:true,unread:peers.some(p=>p.unread)});
   if(scenario==='expired')return;
   const multiple=hiring.roles().length>1;
   if(hiring.active||multiple){

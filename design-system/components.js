@@ -149,7 +149,7 @@ window.OH = (() => {
         const hint=t(`Bảng màu ${current}. Chuyển sang ${target}`,`${current} colors. Switch to ${target}`);
         const switcher=classic||p.palette==='fresh'?
           `<button type="button" data-palette-toggle="${classic?'fresh':'classic'}" title="${hint}" aria-label="${hint}">${icon('Paint')}<span>${current}</span></button>`:'';
-        return `<div class="oh-shell oh-branded${p.dock?' oh-dock':''}"${instance('nav')}>
+        return `<div class="oh-shell oh-branded${p.sidebar?' oh-sidebar':''}${p.dock?' oh-dock':''}"${instance('nav')}>
           <button type="button" class="oh-hub" data-section="home"><svg aria-hidden="true" viewBox="0 0 42 42"><rect width="42" height="42" rx="11" fill="currentColor"/><path d="M11 13L21 30L31 13" stroke="var(--oh-semantic-text-inverse)" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/><circle cx="21" cy="12" r="3" fill="var(--oh-semantic-action-accent)"/></svg><span><b>MyVinUni</b> <span aria-hidden="true">›</span> Opportunity Hub<small class="oh-tagline">${t('Cộng đồng VinUni gắn kết','VinUni community')}</small><small class="oh-short-brand">MyVinUni${p.roles?.length>1?'':' · '+role}</small></span></button>
           ${links}<div class="oh-user">${switcher}
           <button type="button" data-language aria-label="${t('Chuyển sang tiếng Anh','Switch to Vietnamese')}">${icon('Globe')}${t('EN','VI')}</button>
