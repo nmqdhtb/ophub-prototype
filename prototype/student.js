@@ -109,7 +109,7 @@ const savePosition=()=>{
 function go(path,nextFilter){
   // A return link should not create another copy of the previous detail or list.
   const here=location.hash.slice(1)||'home';
-  if(path===history.state?.previous&&(
+  if(!nextFilter&&path===history.state?.previous&&(
     (route()==='moderation'&&path.startsWith('moderation/'))||
     (route()==='recruiting'&&path.startsWith('recruiting'))||
     (route()==='posts'&&path==='posts')||
@@ -1284,15 +1284,39 @@ const root=document.documentElement;
 try{
   if(sessionStorage.getItem(paletteKey)==='fresh')root.dataset.palette='fresh';
 }catch{ /* Tab storage is optional for local previews. */ }
+const narrowRail=matchMedia('(max-width:1110px)');
+let compactRail=narrowRail.matches;
+function setRail(compact){
+  compactRail=compact;
+  const rail=$('#header .oh-rail');
+  if(!rail)return;
+  rail.dataset.compact=String(compact);
+  const toggle=rail.querySelector('.oh-rail-toggle');
+  toggle.setAttribute('aria-expanded',String(!compact));
+  toggle.setAttribute('aria-label',compact?toggle.dataset.expand:toggle.dataset.collapse);
+}
+narrowRail.addEventListener('change',()=>setRail(narrowRail.matches));
+$('#header').addEventListener('keydown',e=>{
+  if(e.key==='Escape'&&!compactRail&&e.target.closest('.oh-rail')&&!e.target.value){
+    setRail(true);
+    $('.oh-rail-toggle').focus();
+  }
+});
+$('#header').addEventListener('submit',e=>{
+  if(!e.target.matches('.oh-rail-search'))return;
+  e.preventDefault();
+  go('opportunities',{...filters(),q:e.target.elements.sidebarQuery.value.trim()});
+});
 function renderHeader(active,page){
-  $('#header').innerHTML=scenario==='expired'?'':ui('AppShell',{active,instance:page==='home'?'home-nav':null,current:hiring.admin?t('Quản trị','Admin'):hiring.user.grant?t('Đại diện','Representative'):hiring.moderator?t('Kiểm duyệt','Moderator'):hiring.role(),branded:true,palette:root.dataset.palette,initials:hiring.user.initials,dock:true,sidebar:true,unread:peers.some(p=>p.unread)});
+  $('#header').innerHTML=scenario==='expired'?'':ui('AppShell',{active,instance:page==='home'?'home-nav':null,current:hiring.admin?t('Quản trị','Admin'):hiring.user.grant?t('Đại diện','Representative'):hiring.moderator?t('Kiểm duyệt','Moderator'):hiring.role(),branded:true,palette:root.dataset.palette,initials:hiring.user.initials,dock:true,sidebar:true,displayName:hiring.user.name,compact:compactRail,unread:peers.some(p=>p.unread)});
   if(scenario==='expired')return;
   const multiple=hiring.roles().length>1;
   if(hiring.active||multiple){
     const work=hiring.active&&!history.state?.chooseRole?jump(hiring.workPath(),hiring.workspace(),'text',hiring.workIcon()):'';
-    const roles=multiple&&page!=='roles'?jump('roles',t('Chuyển vai trò','Switch role'),'text','Users'):'';
+    const roles=multiple&&page!=='roles'?jump('roles',t('Chuyển vai trò','Switch role'),'text','UserRoundCheck'):'';
     const demo=button('account-menu',multiple?t('Tài khoản mẫu','Demo accounts'):t('Đổi tài khoản mẫu','Switch demo account'),'text','Users');
-    $('#header').insertAdjacentHTML('beforeend',`<div class="hire-nav">${work}${roles}${demo}</div>`);
+    $('.oh-rail .oh-user').insertAdjacentHTML('beforebegin',`<div class="hire-nav">${work}${roles}${demo}</div>`);
+    for(const action of document.querySelectorAll('.hire-nav button'))action.title=action.textContent;
   }
 }
 function switchPalette(button){
@@ -1318,7 +1342,6 @@ function render(){
   }
   syncFilterControls();
   watchPreview();
-  $('#ecosystem-bar').innerHTML=scenario==='expired'?'':`<div class="ecosystem"><div class="wrap"><span>MyVinUni · Uni Life in One App</span><span>${t('Cộng đồng VinUni · Phi thương mại','VinUni community · Non-commercial')}</span></div></div>`;
   renderHeader(active,page);
   $('footer').innerHTML=`<div class="demo-footer"><span>${t('Dữ liệu mẫu · 04/03/2027','Demo data · Mar 4, 2027')} · ${sessionAvailable?t('Hồ sơ lưu trong tab này','Applications saved in this tab'):t('Chỉ lưu đến khi tải lại','Resets on reload')}</span>
     ${scenario==='expired'?'':button('reset-demo',t('Đặt lại hồ sơ mẫu','Reset applications'),'text','RefreshCw')}</div>`;
@@ -1388,7 +1411,13 @@ document.addEventListener('click',e=>{
   }
   if(b.hasAttribute('data-palette-toggle'))return switchPalette(b);
   if(admin.click(b)||moderation.click(b)||hiring.click(b))return;
-  if(b.id==='logout')return confirm({title:t('Đăng xuất khỏi Hub?','Sign out of the Hub?'),
+  if(b.matches('.oh-rail-toggle'))return setRail(!compactRail);
+  if(b.matches('[data-rail-find]')){
+    setRail(false);
+    $('.oh-rail-search input').focus();
+    return;
+  }
+  if(b.id==='logout'||b.hasAttribute('data-rail-logout'))return confirm({title:t('Đăng xuất khỏi Hub?','Sign out of the Hub?'),
     text:t('Nội dung chưa lưu và hội thoại mẫu trong bộ nhớ sẽ mất. Các tin và hồ sơ đã lưu vẫn được giữ trong tab.','Unsaved changes and in-memory demo chats will be lost. Saved posts and applications stay in this tab.'),
     label:t('Đăng xuất','Sign out'),danger:true},()=>hubSession.logout(lang));
   if(b.id==='block-peer')return blockMember();

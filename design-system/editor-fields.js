@@ -179,20 +179,50 @@ window.hubEditorFields = {
   },
   "radius": {
     "semantic.radius.control": [
-      "Trường nhập",
-      "Inputs",
+      "Ảnh nhỏ và vùng nhấn",
+      "Thumbnails and highlights",
+      0,
+      24
+    ],
+    "semantic.radius.field": [
+      "Ô nhập và danh sách chọn",
+      "Inputs and dropdowns",
       0,
       24
     ],
     "semantic.radius.panel": [
-      "Khung và hộp thoại",
-      "Panels and dialogs",
+      "Khung",
+      "Panels",
+      0,
+      28
+    ],
+    "semantic.radius.dialog": [
+      "Hộp thoại",
+      "Dialogs",
+      0,
+      28
+    ],
+    "semantic.radius.card": [
+      "Thẻ nội dung",
+      "Cards",
+      0,
+      28
+    ],
+    "semantic.radius.search": [
+      "Ô tìm kiếm",
+      "Search fields",
+      0,
+      24
+    ],
+    "semantic.radius.button": [
+      "Nút",
+      "Buttons",
       0,
       28
     ],
     "semantic.radius.badge": [
-      "Nút và nhãn",
-      "Buttons and badges",
+      "Nhãn",
+      "Badges",
       0,
       28
     ],
@@ -236,7 +266,7 @@ window.hubEditorFields = {
       0,
       28,
       {
-        "inherit": "semantic.radius.badge"
+        "inherit": "semantic.radius.button"
       }
     ],
     "component.button.min-height": [
@@ -540,7 +570,7 @@ window.hubEditorFields = {
       0,
       28,
       {
-        "inherit": "semantic.radius.panel"
+        "inherit": "semantic.radius.card"
       }
     ],
     "component.card.surface": [
@@ -667,7 +697,7 @@ window.hubEditorFields = {
       0,
       26,
       {
-        "inherit": "semantic.radius.control"
+        "inherit": "semantic.radius.field"
       }
     ],
     "component.field.border": [

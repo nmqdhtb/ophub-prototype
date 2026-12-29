@@ -7,13 +7,21 @@
 .hire-hero,.hire-nav,.hire-links,.hire-buttons{display:flex;align-items:center;flex-wrap:wrap;gap:var(--s3)}
 .hire-hero,.hire-nav{justify-content:space-between}
 .hire-nav{border-top:var(--line);gap:var(--s3);justify-content:flex-end}
+@media(min-width:821px){
+  .hire-nav{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--s1);padding-top:var(--s2)}
+  .hire-nav>.oh-btn.oh-text{flex-direction:row-reverse;justify-content:flex-end;text-align:start;gap:var(--s3);padding-inline:var(--s3)}
+  [data-compact=true] .hire-nav>.oh-btn.oh-text{font-size:0;gap:0;justify-content:center;padding:0;width:100%}
+}
+@media(max-width:820px){
+  .hire-nav{order:4;width:100%}
+}
 .hire-nav>.oh-btn:first-child:not(#account-menu){margin-inline-end:auto}
 .hire-nav>.oh-btn{padding-inline:var(--s1)}
-.hire-hero{position:relative;overflow:hidden;padding:var(--s7);border:var(--line);border-radius:var(--s5);background:linear-gradient(110deg,var(--oh-semantic-category-job-surface),var(--oh-semantic-surface-hover),var(--oh-semantic-category-internship-surface));box-shadow:var(--panel-depth)}
+.hire-hero{position:relative;overflow:hidden;padding:var(--s7);border:var(--line);border-radius:var(--oh-component-card-radius);background:linear-gradient(110deg,var(--oh-semantic-category-job-surface),var(--oh-semantic-surface-hover),var(--oh-semantic-category-internship-surface));box-shadow:var(--panel-depth)}
 .hire-hero:before{content:'';position:absolute;inset:0 auto 0 0;width:var(--oh-semantic-stroke-selection);background:linear-gradient(var(--oh-semantic-text-link),var(--oh-semantic-action-accent))}
 .hire-hero h1{margin-block:var(--s2)}
 .hire-hero .meta,.hire-context .meta{font-weight:var(--oh-semantic-type-label-weight)}
-.hire-switch{grid-template-columns:minmax(0,1fr) auto;align-items:end;background:var(--oh-semantic-surface-hover);border:var(--line);padding:var(--s4);border-radius:var(--radius)}
+.hire-switch{grid-template-columns:minmax(0,1fr) auto;align-items:end;background:var(--oh-semantic-surface-hover);border:var(--line);padding:var(--s4);border-radius:var(--oh-component-card-radius)}
 .hire-layout{grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);align-items:start;gap:var(--s5)}
 .hire-layout:has(>.hire-side:first-child){grid-template-columns:minmax(0,1fr) minmax(0,1.5fr)}
 .hire-layout:has(>.hire-side:first-child)>.hire-side{grid-area:1/2}
@@ -118,7 +126,7 @@
 @media(max-width:820px){
  .admin-results>#admin-clear{width:100%}
 }
-.admin-results>.oh-person{border:var(--line);border-radius:var(--radius);background:var(--oh-semantic-surface-panel);padding:var(--s4)}
+.admin-results>.oh-person{border:var(--line);border-radius:var(--oh-component-card-radius);background:var(--oh-semantic-surface-panel);padding:var(--s4)}
 .admin-row{gap:var(--s1);justify-items:start}
 .admin-row+.admin-row{border-top:var(--line);padding-top:var(--s3)}
 .admin-row .oh-btn{margin-top:var(--s2)}
@@ -172,7 +180,7 @@
 }
 
 /* Guided demo switches keep test controls separate from posting and review decisions. */
-.demo-step{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:var(--s2);padding:var(--s3);background:var(--oh-semantic-surface-hover);border:var(--line);border-radius:var(--radius)}
+.demo-step{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:var(--s2);padding:var(--s3);background:var(--oh-semantic-surface-hover);border:var(--line);border-radius:var(--oh-component-card-radius)}
 .demo-step>.oh-btn,.hire-work>div{min-width:0;max-width:100%}
 .hire-work>div>.meta{padding-inline:var(--s2);padding-bottom:var(--s2);color:var(--oh-semantic-text-link)}
 .admin-results>.hire-card:only-child{grid-column:1/-1}

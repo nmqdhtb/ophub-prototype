@@ -877,10 +877,40 @@ window.hubCatalog = {
       "ref": "base.length.s64",
       "css": "--oh-semantic-space-x64"
     },
+    "semantic.radius.field": {
+      "type": "dimension",
+      "value": "4px",
+      "ref": "base.length.s4",
+      "css": "--oh-semantic-radius-field"
+    },
+    "semantic.radius.card": {
+      "type": "dimension",
+      "value": "4px",
+      "ref": "base.length.s4",
+      "css": "--oh-semantic-radius-card"
+    },
+    "semantic.radius.search": {
+      "type": "dimension",
+      "value": "4px",
+      "ref": "base.length.s4",
+      "css": "--oh-semantic-radius-search"
+    },
+    "semantic.radius.button": {
+      "type": "dimension",
+      "value": "4px",
+      "ref": "base.length.s4",
+      "css": "--oh-semantic-radius-button"
+    },
+    "semantic.radius.dialog": {
+      "type": "dimension",
+      "value": "4px",
+      "ref": "base.length.s4",
+      "css": "--oh-semantic-radius-dialog"
+    },
     "semantic.radius.badge": {
       "type": "dimension",
-      "value": "24px",
-      "ref": "base.length.s24",
+      "value": "4px",
+      "ref": "base.length.s4",
       "css": "--oh-semantic-radius-badge"
     },
     "semantic.radius.control": {
@@ -1281,8 +1311,8 @@ window.hubCatalog = {
     },
     "component.button.radius": {
       "type": "dimension",
-      "value": "24px",
-      "ref": "semantic.radius.badge",
+      "value": "4px",
+      "ref": "semantic.radius.button",
       "css": "--oh-component-button-radius"
     },
     "component.button.min-height": {
@@ -1353,7 +1383,7 @@ window.hubCatalog = {
     },
     "component.button.primary-radius": {
       "type": "dimension",
-      "value": "24px",
+      "value": "4px",
       "ref": "component.button.radius",
       "css": "--oh-component-button-primary-radius"
     },
@@ -1365,7 +1395,7 @@ window.hubCatalog = {
     },
     "component.button.secondary-radius": {
       "type": "dimension",
-      "value": "24px",
+      "value": "4px",
       "ref": "component.button.radius",
       "css": "--oh-component-button-secondary-radius"
     },
@@ -1389,7 +1419,7 @@ window.hubCatalog = {
     },
     "component.button.danger-radius": {
       "type": "dimension",
-      "value": "24px",
+      "value": "4px",
       "ref": "component.button.radius",
       "css": "--oh-component-button-danger-radius"
     },
@@ -1401,7 +1431,7 @@ window.hubCatalog = {
     },
     "component.button.outline-radius": {
       "type": "dimension",
-      "value": "24px",
+      "value": "4px",
       "ref": "component.button.radius",
       "css": "--oh-component-button-outline-radius"
     },
@@ -1437,7 +1467,7 @@ window.hubCatalog = {
     },
     "component.button.text-radius": {
       "type": "dimension",
-      "value": "24px",
+      "value": "4px",
       "ref": "component.button.radius",
       "css": "--oh-component-button-text-radius"
     },
@@ -1479,7 +1509,7 @@ window.hubCatalog = {
     },
     "component.button.accent-radius": {
       "type": "dimension",
-      "value": "24px",
+      "value": "4px",
       "ref": "component.button.radius",
       "css": "--oh-component-button-accent-radius"
     },
@@ -1527,8 +1557,8 @@ window.hubCatalog = {
     },
     "component.field.radius": {
       "type": "dimension",
-      "value": "12px",
-      "ref": "semantic.radius.control",
+      "value": "4px",
+      "ref": "semantic.radius.field",
       "css": "--oh-component-field-radius"
     },
     "component.field.padding": {
@@ -1641,7 +1671,7 @@ window.hubCatalog = {
     },
     "component.badge.radius": {
       "type": "dimension",
-      "value": "24px",
+      "value": "4px",
       "ref": "semantic.radius.badge",
       "css": "--oh-component-badge-radius"
     },
@@ -1665,8 +1695,8 @@ window.hubCatalog = {
     },
     "component.dialog.radius": {
       "type": "dimension",
-      "value": "16px",
-      "ref": "semantic.radius.panel",
+      "value": "4px",
+      "ref": "semantic.radius.dialog",
       "css": "--oh-component-dialog-radius"
     },
     "component.dialog.surface": {
@@ -1791,8 +1821,8 @@ window.hubCatalog = {
     },
     "component.card.radius": {
       "type": "dimension",
-      "value": "16px",
-      "ref": "semantic.radius.panel",
+      "value": "4px",
+      "ref": "semantic.radius.card",
       "css": "--oh-component-card-radius"
     },
     "component.card.surface": {
@@ -1835,7 +1865,7 @@ window.hubCatalog = {
   "instanceTokens": {
     "instance.home-search.accent-radius": {
       "type": "dimension",
-      "value": "24px",
+      "value": "4px",
       "ref": "component.button.accent-radius",
       "css": "--oh-instance-home-search-accent-radius",
       "parent": "component.button.accent-radius"
@@ -1919,7 +1949,7 @@ window.hubCatalog = {
     },
     "instance.home-query.radius": {
       "type": "dimension",
-      "value": "12px",
+      "value": "4px",
       "ref": "component.field.radius",
       "css": "--oh-instance-home-query-radius",
       "parent": "component.field.radius"
@@ -1968,7 +1998,7 @@ window.hubCatalog = {
     },
     "instance.home-all.text-radius": {
       "type": "dimension",
-      "value": "24px",
+      "value": "4px",
       "ref": "component.button.text-radius",
       "css": "--oh-instance-home-all-text-radius",
       "parent": "component.button.text-radius"
@@ -2045,7 +2075,7 @@ window.hubCatalog = {
     },
     "instance.home-applications.radius": {
       "type": "dimension",
-      "value": "16px",
+      "value": "4px",
       "ref": "component.card.radius",
       "css": "--oh-instance-home-applications-radius",
       "parent": "component.card.radius"
@@ -2094,7 +2124,7 @@ window.hubCatalog = {
     },
     "instance.home-posts.radius": {
       "type": "dimension",
-      "value": "16px",
+      "value": "4px",
       "ref": "component.card.radius",
       "css": "--oh-instance-home-posts-radius",
       "parent": "component.card.radius"
@@ -2199,7 +2229,7 @@ window.hubCatalog = {
     },
     "instance.opportunities-query.radius": {
       "type": "dimension",
-      "value": "12px",
+      "value": "4px",
       "ref": "component.field.radius",
       "css": "--oh-instance-opportunities-query-radius",
       "parent": "component.field.radius"
@@ -2248,7 +2278,7 @@ window.hubCatalog = {
     },
     "instance.opportunities-clear.text-radius": {
       "type": "dimension",
-      "value": "24px",
+      "value": "4px",
       "ref": "component.button.text-radius",
       "css": "--oh-instance-opportunities-clear-text-radius",
       "parent": "component.button.text-radius"
@@ -2325,7 +2355,7 @@ window.hubCatalog = {
     },
     "instance.opportunities-apply.primary-radius": {
       "type": "dimension",
-      "value": "24px",
+      "value": "4px",
       "ref": "component.button.primary-radius",
       "css": "--oh-instance-opportunities-apply-primary-radius",
       "parent": "component.button.primary-radius"
@@ -2409,7 +2439,7 @@ window.hubCatalog = {
     },
     "instance.opportunities-view.primary-radius": {
       "type": "dimension",
-      "value": "24px",
+      "value": "4px",
       "ref": "component.button.primary-radius",
       "css": "--oh-instance-opportunities-view-primary-radius",
       "parent": "component.button.primary-radius"
@@ -2493,7 +2523,7 @@ window.hubCatalog = {
     },
     "instance.items-query.radius": {
       "type": "dimension",
-      "value": "12px",
+      "value": "4px",
       "ref": "component.field.radius",
       "css": "--oh-instance-items-query-radius",
       "parent": "component.field.radius"
@@ -2542,7 +2572,7 @@ window.hubCatalog = {
     },
     "instance.items-message.primary-radius": {
       "type": "dimension",
-      "value": "24px",
+      "value": "4px",
       "ref": "component.button.primary-radius",
       "css": "--oh-instance-items-message-primary-radius",
       "parent": "component.button.primary-radius"
@@ -2626,7 +2656,7 @@ window.hubCatalog = {
     },
     "instance.application-review.primary-radius": {
       "type": "dimension",
-      "value": "24px",
+      "value": "4px",
       "ref": "component.button.primary-radius",
       "css": "--oh-instance-application-review-primary-radius",
       "parent": "component.button.primary-radius"
@@ -2710,7 +2740,7 @@ window.hubCatalog = {
     },
     "instance.application-intro.radius": {
       "type": "dimension",
-      "value": "12px",
+      "value": "4px",
       "ref": "component.field.radius",
       "css": "--oh-instance-application-intro-radius",
       "parent": "component.field.radius"
@@ -2759,7 +2789,7 @@ window.hubCatalog = {
     },
     "instance.application-withdraw.danger-radius": {
       "type": "dimension",
-      "value": "24px",
+      "value": "4px",
       "ref": "component.button.danger-radius",
       "css": "--oh-instance-application-withdraw-danger-radius",
       "parent": "component.button.danger-radius"
@@ -2843,7 +2873,7 @@ window.hubCatalog = {
     },
     "instance.messages-send.primary-radius": {
       "type": "dimension",
-      "value": "24px",
+      "value": "4px",
       "ref": "component.button.primary-radius",
       "css": "--oh-instance-messages-send-primary-radius",
       "parent": "component.button.primary-radius"
@@ -2927,7 +2957,7 @@ window.hubCatalog = {
     },
     "instance.messages-compose.radius": {
       "type": "dimension",
-      "value": "12px",
+      "value": "4px",
       "ref": "component.field.radius",
       "css": "--oh-instance-messages-compose-radius",
       "parent": "component.field.radius"
@@ -2976,7 +3006,7 @@ window.hubCatalog = {
     },
     "instance.profile-applications.outline-radius": {
       "type": "dimension",
-      "value": "24px",
+      "value": "4px",
       "ref": "component.button.outline-radius",
       "css": "--oh-instance-profile-applications-outline-radius",
       "parent": "component.button.outline-radius"
@@ -3067,7 +3097,7 @@ window.hubCatalog = {
     },
     "instance.profile-posts.outline-radius": {
       "type": "dimension",
-      "value": "24px",
+      "value": "4px",
       "ref": "component.button.outline-radius",
       "css": "--oh-instance-profile-posts-outline-radius",
       "parent": "component.button.outline-radius"

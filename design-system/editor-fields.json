@@ -38,9 +38,14 @@
     "component.row.padding": ["Đệm hàng dữ liệu", "Row padding", 8, 24]
   },
   "radius": {
-    "semantic.radius.control": ["Trường nhập", "Inputs", 0, 24],
-    "semantic.radius.panel": ["Khung và hộp thoại", "Panels and dialogs", 0, 28],
-    "semantic.radius.badge": ["Nút và nhãn", "Buttons and badges", 0, 28],
+    "semantic.radius.control": ["Ảnh nhỏ và vùng nhấn", "Thumbnails and highlights", 0, 24],
+    "semantic.radius.field": ["Ô nhập và danh sách chọn", "Inputs and dropdowns", 0, 24],
+    "semantic.radius.panel": ["Khung", "Panels", 0, 28],
+    "semantic.radius.dialog": ["Hộp thoại", "Dialogs", 0, 28],
+    "semantic.radius.card": ["Thẻ nội dung", "Cards", 0, 28],
+    "semantic.radius.search": ["Ô tìm kiếm", "Search fields", 0, 24],
+    "semantic.radius.button": ["Nút", "Buttons", 0, 28],
+    "semantic.radius.badge": ["Nhãn", "Badges", 0, 28],
     "semantic.radius.row": ["Hàng dữ liệu", "Data rows", 0, 16]
   },
   "sizes": {
@@ -50,7 +55,7 @@
     "component.row.thumb-small": ["Ảnh trên điện thoại", "Mobile thumbnails", 32, 48]
   },
   "button": {
-    "component.button.radius": ["Bo góc chung", "Shared radius", 0, 28, {"inherit": "semantic.radius.badge"}],
+    "component.button.radius": ["Bo góc chung", "Shared radius", 0, 28, {"inherit": "semantic.radius.button"}],
     "component.button.min-height": ["Chiều cao tối thiểu", "Minimum height", 44, 56, {"inherit": "semantic.size.touch"}],
     "component.button.padding": ["Đệm ngang", "Horizontal padding", 8, 24, {"inherit": "semantic.space.x16"}],
     "component.button.size": ["Cỡ chữ", "Font size", 13, 17, {"inherit": "semantic.type.action.size"}],
@@ -102,7 +107,7 @@
     "component.button.text-pressed": ["Nền khi nhấn", "Pressed fill", {"inherit": "semantic.surface.selected"}]
   },
   "card": {
-    "component.card.radius": ["Bo góc", "Corner radius", 0, 28, {"inherit": "semantic.radius.panel"}],
+    "component.card.radius": ["Bo góc", "Corner radius", 0, 28, {"inherit": "semantic.radius.card"}],
     "component.card.surface": ["Màu nền", "Background", {"inherit": "semantic.surface.panel"}],
     "component.card.border": ["Màu viền", "Border", {"inherit": "semantic.border.divider"}],
     "component.card.stroke": ["Độ dày viền", "Border width", 0, 4, {"inherit": "semantic.stroke.divider"}],
@@ -121,7 +126,7 @@
     "component.nav.mobile-size": ["Cỡ chữ trên điện thoại", "Mobile font size", 12, 15, {"inherit": "semantic.type.label.size"}]
   },
   "field": {
-    "component.field.radius": ["Bo góc", "Corner radius", 0, 26, {"inherit": "semantic.radius.control"}],
+    "component.field.radius": ["Bo góc", "Corner radius", 0, 26, {"inherit": "semantic.radius.field"}],
     "component.field.border": ["Viền", "Border", {"inherit": "semantic.border.control"}],
     "component.field.fill": ["Màu nền", "Background", {"inherit": "semantic.surface.panel"}],
     "component.field.text": ["Màu chữ", "Text", {"inherit": "semantic.text.main"}],

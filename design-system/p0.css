@@ -146,7 +146,12 @@
   --oh-semantic-space-x40: var(--oh-base-length-s40);
   --oh-semantic-space-x48: var(--oh-base-length-s48);
   --oh-semantic-space-x64: var(--oh-base-length-s64);
-  --oh-semantic-radius-badge: var(--oh-base-length-s24);
+  --oh-semantic-radius-field: var(--oh-base-length-s4);
+  --oh-semantic-radius-card: var(--oh-base-length-s4);
+  --oh-semantic-radius-search: var(--oh-base-length-s4);
+  --oh-semantic-radius-button: var(--oh-base-length-s4);
+  --oh-semantic-radius-dialog: var(--oh-base-length-s4);
+  --oh-semantic-radius-badge: var(--oh-base-length-s4);
   --oh-semantic-radius-control: var(--oh-base-length-s12);
   --oh-semantic-radius-panel: var(--oh-base-length-s16);
   --oh-semantic-radius-row: var(--oh-base-length-none);
@@ -213,7 +218,7 @@
   --oh-component-button-hover: var(--oh-semantic-action-hover);
   --oh-component-button-pressed: var(--oh-semantic-action-pressed);
   --oh-component-button-text: var(--oh-semantic-text-inverse);
-  --oh-component-button-radius: var(--oh-semantic-radius-badge);
+  --oh-component-button-radius: var(--oh-semantic-radius-button);
   --oh-component-button-min-height: var(--oh-semantic-size-touch);
   --oh-component-button-padding: var(--oh-semantic-space-x16);
   --oh-component-button-gap: var(--oh-semantic-space-x8);
@@ -254,7 +259,7 @@
   --oh-component-field-focus: var(--oh-semantic-border-focus);
   --oh-component-field-error: var(--oh-semantic-border-error);
   --oh-component-field-min-height: var(--oh-semantic-size-touch);
-  --oh-component-field-radius: var(--oh-semantic-radius-control);
+  --oh-component-field-radius: var(--oh-semantic-radius-field);
   --oh-component-field-padding: var(--oh-semantic-space-x12);
   --oh-component-field-gap: var(--oh-semantic-space-x8);
   --oh-component-field-size: var(--oh-semantic-type-input-size);
@@ -277,7 +282,7 @@
   --oh-component-badge-padding-x: var(--oh-semantic-space-x8);
   --oh-component-badge-padding-y: var(--oh-semantic-space-x4);
   --oh-component-badge-size: var(--oh-semantic-type-label-size);
-  --oh-component-dialog-radius: var(--oh-semantic-radius-panel);
+  --oh-component-dialog-radius: var(--oh-semantic-radius-dialog);
   --oh-component-dialog-surface: var(--oh-semantic-surface-panel);
   --oh-component-dialog-padding: var(--oh-semantic-space-x24);
   --oh-component-dialog-padding-small: var(--oh-semantic-space-x16);
@@ -298,7 +303,7 @@
   --oh-component-chat-radius: var(--oh-semantic-radius-panel);
   --oh-component-media-cover: var(--oh-base-length-s145);
   --oh-component-media-item-cover: var(--oh-base-length-s165);
-  --oh-component-card-radius: var(--oh-semantic-radius-panel);
+  --oh-component-card-radius: var(--oh-semantic-radius-card);
   --oh-component-card-surface: var(--oh-semantic-surface-panel);
   --oh-component-card-border: var(--oh-semantic-border-divider);
   --oh-component-card-stroke: var(--oh-semantic-stroke-divider);

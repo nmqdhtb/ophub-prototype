@@ -40,7 +40,7 @@ flowchart LR
 
 **Vào Hub.** AC01 chuyển hướng sang trang đăng nhập SSO VinUni và nhận lại kết quả (Hub không có trang đăng ký hay đặt lại mật khẩu riêng). Khi vào Trang chủ, nếu tài khoản chỉ có 1 vai trò hoặc vai trò đã nhớ vẫn còn hiệu lực thì bỏ qua màn hình chọn AC02. Nếu mở liên kết cần vai trò khác, xử lý theo mục 5. Liên kết cụ thể luôn được ưu tiên hơn Trang chủ H01. Tài khoản hết hiệu lực sẽ sang màn hình AC03.
 
-**Trên máy tính.** Cả 5 mục chung nằm trên thanh dọc bên trái. Đầu trang hiển thị vai trò đang dùng và mục nghiệp vụ (nếu có). Bấm logo sẽ về H01. Mục Tin nhắn có chấm báo tin chưa đọc.
+**Trên máy tính.** Cả 5 mục chung nằm trên thanh dọc bên trái có thể thu gọn. Nhấn Enter trong ô tìm kiếm để mở CH01 với từ khóa mới. Đăng xuất ở cuối thanh mở cùng hộp xác nhận như ở CN01. Logo ở đầu thanh. Lối tắt nghiệp vụ (nếu có) nằm dưới 5 mục chung. Cuối thanh có bảng màu, ngôn ngữ, tài khoản và vai trò đang dùng. Bấm logo sẽ về H01. Mục Tin nhắn có chấm báo tin chưa đọc.
 
 **Trên điện thoại.** Đề xuất đặt 5 mục chung ở thanh điều hướng phía dưới. Nếu tài khoản có nhiều vai trò, tên vai trò ở đầu trang cho phép mở danh sách để chuyển nhanh. Nếu vai trò hiện tại có nghiệp vụ riêng, đầu trang có nút mở nhanh các mục nghiệp vụ đó. Biểu mẫu và màn hình chat toàn màn hình đều có nút quay lại trang trước.
 

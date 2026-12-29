@@ -45,7 +45,7 @@ window.hubStories = t => {
     Composer:entry(t('Soạn tin nhắn','Composer'),'Send','chat',t('Khi chặn, khóa gửi và giữ lịch sử. Tin thử chỉ hiển thị tại đây.','Disable sending when blocked and retain history. Test messages stay in this preview.'),
       {text:'',blocked:false}),
     AppShell:entry(t('Khung ứng dụng','App shell'),'House','nav',t('Năm mục chung giữ nguyên thứ tự. Thử đổi ngôn ngữ và bật unread để kiểm tra nhãn và dấu chưa đọc.','Keep five destinations in order. Switch languages and enable unread to check labels and the indicator.'),
-      {active:'opportunities',current:roles[0],roles,branded:true,sidebar:true,palette:'fresh',initials:'ML',unread:false},{palette:['fresh','classic',''],active:['home','opportunities','items','messages','personal'],current:roles}),
+      {active:'opportunities',current:roles[0],roles,branded:true,sidebar:true,compact:false,displayName:'Minh Linh',palette:'fresh',initials:'ML',unread:false},{palette:['fresh','classic',''],active:['home','opportunities','items','messages','personal'],current:roles}),
     RoleSwitcher:entry(t('Chuyển vai trò','Role switcher'),'Users','field',t('Chỉ truyền các vai trò còn hiệu lực. Khi chuyển vai trò, ứng dụng phải xóa dữ liệu của vai trò cũ.','Pass only valid roles. Clear previous role data when switching.'),
       {current:roles[0],roles,disabled:false},{current:roles}),
     DataTable:entry(t('Bảng dữ liệu','Data table'),'ClipboardList','row',t('Chọn tiêu đề cột để sắp xếp. Trên màn hình hẹp, mỗi giá trị đi kèm tên cột.','Select a header to sort. Narrow screens show field names beside values.'),

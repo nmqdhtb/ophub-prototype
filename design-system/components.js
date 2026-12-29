@@ -139,23 +139,35 @@ window.OH = (() => {
         ];
         const links=`<nav aria-label="Opportunity Hub">${nav.map(([id,glyph,caption])=>{
           const unread=id==='messages'&&p.unread;
-          return `<button type="button" data-section="${id}"${p.active===id?' aria-current="page"':''}${unread?attr('aria-label',caption+t(', có tin chưa đọc',', unread messages')):''}>${icon(glyph)}<span>${caption}${unread?'<i class="oh-unread"></i>':''}</span></button>`;
+          return `<button type="button" data-section="${id}"${p.sidebar?attr('title',caption):''}${p.active===id?' aria-current="page"':''}${unread?attr('aria-label',caption+t(', có tin chưa đọc',', unread messages')):''}>${icon(glyph)}<span>${caption}${unread?'<i class="oh-unread"></i>':''}</span></button>`;
         }).join('')}</nav>`;
         const role=p.roles?.length>1?child('RoleSwitcher',p):escape(p.current);
         if(!p.branded)return `<div class="oh-shell"><div class="oh-between"><strong>Opportunity Hub</strong>${role}</div>${links}</div>`;
+        const find=t('Tìm cơ hội','Search opportunities'), logout=t('Đăng xuất','Sign out');
+        const expand=t('Mở rộng thanh điều hướng','Expand sidebar'), collapse=t('Thu gọn thanh điều hướng','Collapse sidebar');
         const classic=p.palette==='classic';
         const current=classic?t('Cổ điển','Classic'):t('Tươi sáng','Fresh');
         const target=classic?t('Tươi sáng','Fresh'):t('Cổ điển','Classic');
         const hint=t(`Bảng màu ${current}. Chuyển sang ${target}`,`${current} colors. Switch to ${target}`);
         const switcher=classic||p.palette==='fresh'?
           `<button type="button" data-palette-toggle="${classic?'fresh':'classic'}" title="${hint}" aria-label="${hint}">${icon('Paint')}<span>${current}</span></button>`:'';
-        return `<div class="oh-shell oh-branded${p.sidebar?' oh-sidebar':''}${p.dock?' oh-dock':''}"${instance('nav')}>
-          <button type="button" class="oh-hub" data-section="home"><svg aria-hidden="true" viewBox="0 0 42 42"><rect width="42" height="42" rx="11" fill="currentColor"/><path d="M11 13L21 30L31 13" stroke="var(--oh-semantic-text-inverse)" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/><circle cx="21" cy="12" r="3" fill="var(--oh-semantic-action-accent)"/></svg><span><b>MyVinUni</b> <span aria-hidden="true">›</span> Opportunity Hub<small class="oh-tagline">${t('Cộng đồng VinUni gắn kết','VinUni community')}</small><small class="oh-short-brand">MyVinUni${p.roles?.length>1?'':' · '+role}</small></span></button>
-          ${links}<div class="oh-user">${switcher}
+        const brand=`<button type="button" class="oh-hub" aria-label="MyVinUni · Opportunity Hub" title="MyVinUni · Opportunity Hub" data-section="home"><svg aria-hidden="true" viewBox="0 0 42 42"><rect width="42" height="42" rx="11" fill="currentColor"/><path d="M11 13L21 30L31 13" stroke="var(--oh-semantic-text-inverse)" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/><circle cx="21" cy="12" r="3" fill="var(--oh-semantic-action-accent)"/></svg><span><b>MyVinUni</b> <span aria-hidden="true">›</span> Opportunity Hub<small class="oh-tagline">${t('Cộng đồng VinUni gắn kết','VinUni community')}</small><small class="oh-short-brand">MyVinUni${p.roles?.length>1?'':' · '+role}</small></span></button>`;
+        const user=`<div class="oh-user">${switcher}
           <button type="button" data-language aria-label="${t('Chuyển sang tiếng Anh','Switch to Vietnamese')}">${icon('Globe')}${t('EN','VI')}</button>
-          <span class="oh-role">${role}</span>
-          <button type="button" class="oh-avatar" data-section="personal" aria-label="${t('Cá nhân','Account')}">${escape(p.initials)}</button>
-          </div></div>`;
+          <span class="oh-role">${p.sidebar?'<strong class="oh-rail-name">'+escape(p.displayName)+'</strong>':''}${role}</span>
+          <button type="button" class="oh-avatar"${p.sidebar?attr('title',[p.displayName,p.current].filter(Boolean).join(' · ')):''} data-section="personal" aria-label="${t('Cá nhân','Account')}">${escape(p.initials)}</button>
+        </div>`;
+        const rail=p.sidebar?`<div class="oh-rail" data-compact="${!!p.compact}">
+          <button type="button" class="oh-rail-toggle" aria-expanded="${!p.compact}" data-expand="${expand}" data-collapse="${collapse}" aria-label="${p.compact?expand:collapse}">${icon('ChevronLeft')}</button>
+          <div class="oh-rail-scroll">
+            ${brand}
+            <form class="oh-rail-search" role="search" aria-label="${find}">${child('TextField',{kind:'search',name:'sidebarQuery',accessibleName:find,placeholder:t('Tìm cơ hội','Search…')})}</form>
+            <button type="button" data-rail-find aria-label="${find}" title="${find}">${icon('Search')}</button>
+            ${links}
+            ${user}
+            <div class="oh-rail-end"><button type="button" data-rail-logout aria-label="${logout}" title="${logout}">${icon('LogOut')}<span>${logout}</span></button></div>
+          </div></div>`:brand+links+user;
+        return `<div class="oh-shell oh-branded${p.sidebar?' oh-sidebar':''}${p.dock?' oh-dock':''}"${instance('nav')}>${rail}</div>`;
       }
       case 'DataTable': {
         const columns=p.columns;

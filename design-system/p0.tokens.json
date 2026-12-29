@@ -1071,9 +1071,29 @@
       }
     },
     "radius": {
+      "field": {
+        "$type": "dimension",
+        "$value": "{base.length.s4}"
+      },
+      "card": {
+        "$type": "dimension",
+        "$value": "{base.length.s4}"
+      },
+      "search": {
+        "$type": "dimension",
+        "$value": "{base.length.s4}"
+      },
+      "button": {
+        "$type": "dimension",
+        "$value": "{base.length.s4}"
+      },
+      "dialog": {
+        "$type": "dimension",
+        "$value": "{base.length.s4}"
+      },
       "badge": {
         "$type": "dimension",
-        "$value": "{base.length.s24}"
+        "$value": "{base.length.s4}"
       },
       "control": {
         "$type": "dimension",
@@ -1385,7 +1405,7 @@
       },
       "radius": {
         "$type": "dimension",
-        "$value": "{semantic.radius.badge}"
+        "$value": "{semantic.radius.button}"
       },
       "min-height": {
         "$type": "dimension",
@@ -1551,7 +1571,7 @@
       },
       "radius": {
         "$type": "dimension",
-        "$value": "{semantic.radius.control}"
+        "$value": "{semantic.radius.field}"
       },
       "padding": {
         "$type": "dimension",
@@ -1649,7 +1669,7 @@
     "dialog": {
       "radius": {
         "$type": "dimension",
-        "$value": "{semantic.radius.panel}"
+        "$value": "{semantic.radius.dialog}"
       },
       "surface": {
         "$type": "color",
@@ -1741,7 +1761,7 @@
     "card": {
       "radius": {
         "$type": "dimension",
-        "$value": "{semantic.radius.panel}"
+        "$value": "{semantic.radius.card}"
       },
       "surface": {
         "$type": "color",

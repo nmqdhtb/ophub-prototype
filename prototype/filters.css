@@ -65,7 +65,7 @@
 .job-query,#item-filters{
   background:var(--oh-semantic-surface-panel);
   border:var(--line);box-shadow:var(--panel-depth);
-  border-radius:var(--radius);
+  border-radius:var(--oh-component-card-radius);
   padding:var(--s4);
 }
 #job-count,#item-count{font-variant-numeric:tabular-nums;white-space:nowrap}

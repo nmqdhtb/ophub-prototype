@@ -66,7 +66,7 @@ const ui=(name,props)=>OH.render(name,props,lang);
 const btn=(id,label,kind='outline',icon)=>ui('Button',{id,label,kind,icon});
 const root=document.documentElement;
 function clear(){
- for(const node of document.querySelectorAll('#header,#modal,#ecosystem-bar,main,footer'))node.replaceChildren();
+ for(const node of document.querySelectorAll('#header,#modal,main,footer'))node.replaceChildren();
  document.title='Opportunity Hub';
 }
 function changePage(target,state={}){
