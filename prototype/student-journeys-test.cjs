@@ -3,7 +3,7 @@ const assert=require('node:assert/strict');
 const {chromium}=require('playwright');
 const {pathToFileURL}=require('node:url');
 const {join}=require('node:path');
-const url=pathToFileURL(join(__dirname,'index.html')).href;
+const url=pathToFileURL(join(__dirname,'..','index.html')).href;
 
 async function run(p,lang,width){
   const click=s=>p.locator(s).first().click();

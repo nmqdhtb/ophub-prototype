@@ -3,7 +3,7 @@ const assert = require('node:assert/strict');
 const { pathToFileURL } = require('node:url');
 const path = require('node:path');
 const { chromium } = require('playwright');
-const url = pathToFileURL(path.join(__dirname, 'index.html')).href;
+const url = pathToFileURL(path.join(__dirname, '..','index.html')).href;
 
 // One blank page, entirely in memory. No real applicant data or external files.
 function localPdf(name) {

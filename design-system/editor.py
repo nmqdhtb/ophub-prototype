@@ -23,7 +23,7 @@ FIELDS.update(LOCAL)
 STATIC = {
     "design-system": set("index.html editor.html p0.css components.css library.css editor.css catalog.js components.js icons.js stories.js library.js editor-fields.js editor.js copy.js labels.js theme.js inspector.js campus.svg Montserrat.ttf p0.tokens.json status.json".split()),
     "prototype": set("""
-        index.html student.css filters.css application.css listings.css recruiting.css moderation.css
+        student.css filters.css application.css listings.css recruiting.css moderation.css
         admin.js session.js fixtures.js recruiting.js moderation.js student.js
         vinuni.svg art/community.svg art/items/book.jpg art/items/calculator.jpg
         art/items/drawing.jpg art/items/economics.jpg art/items/lamp.jpg
@@ -204,7 +204,9 @@ class Handler(BaseHTTPRequestHandler):
             self.end_headers()
             return
         folder, _, name = path[1:].partition("/")
-        if name not in STATIC.get(folder, set()):
+        if path == "/index.html":
+            folder, name = "", "index.html"
+        elif name not in STATIC.get(folder, set()):
             return self.reply(404,{})
         asset = ROOT.parent/folder/name
         if not asset.is_file():

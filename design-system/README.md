@@ -1,6 +1,6 @@
 # Opportunity Hub · Living Design System
 
-[Mở thư viện](index.html) · [Trình chỉnh sửa](editor.html) · [Trang chủ sinh viên](../prototype/index.html) · [Xem component](index.html#components) · [Tra cứu token](index.html#tokens) · [Đặc tả P0](../docs/07-Design-System.md)
+[Mở thư viện](index.html) · [Trình chỉnh sửa](editor.html) · [Trang chủ sinh viên](../index.html) · [Xem component](index.html#components) · [Tra cứu token](index.html#tokens) · [Đặc tả P0](../docs/07-Design-System.md)
 
 Mở **index.html** trong trình duyệt. Trang chạy trực tiếp từ thư mục dự án, không cần máy chủ hay cài gói. Nhấn **⌘ K** hoặc **Ctrl K** để tìm theo tên component, tên tiếng Việt không dấu hoặc biến CSS.
 
@@ -119,14 +119,14 @@ Nếu môi trường có Playwright và Chromium, chạy `node design-system/bro
 
 ## Phạm vi
 
-Thư viện minh họa 24 component P0 và TokenField cho công cụ thiết kế. [Prototype P0](../prototype/index.html) sử dụng chung Button, StatusBadge, OpportunityRow và DetailPanel theo định hướng C trong [Design Direction](../docs/06-Design-Direction.md).
+Thư viện minh họa 24 component P0 và TokenField cho công cụ thiết kế. [Prototype P0](../index.html) sử dụng chung Button, StatusBadge, OpportunityRow và DetailPanel theo định hướng C trong [Design Direction](../docs/06-Design-Direction.md).
 
 Các ví dụ mô phỏng một số biến thể của đặc tả. Điều hướng theo vai trò, tìm kiếm, kiểm tra tệp và gửi tin chỉ hoạt động trong phạm vi minh họa. Chưa kết nối SSO, dịch vụ lưu trữ, máy chủ phân quyền hoặc dữ liệu sản phẩm. Kiểm thử tương phản chỉ bao phủ các cặp màu khai báo trong [build.py](build.py).
 
 
 ## Biến thể cho trang chủ sinh viên
 
-[Prototype H01](../prototype/index.html) dùng cùng mã nguồn với thư viện.
+[Prototype H01](../index.html) dùng cùng mã nguồn với thư viện.
 
 | Component | Thuộc tính |
 | --- | --- |

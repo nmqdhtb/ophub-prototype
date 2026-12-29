@@ -1,6 +1,6 @@
 // Follow a newly created posting entirely through the UI, including both sides of handover.
 const {chromium}=require('playwright'),assert=require('node:assert/strict');
-const url=require('url').pathToFileURL(__dirname+'/index.html').href;
+const url=require('url').pathToFileURL(__dirname+'/../index.html').href;
 (async()=>{
  const browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH});
  try{

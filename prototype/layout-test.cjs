@@ -1,6 +1,6 @@
 // Direct demo links keep the visual checks independent of mutations in journey tests.
 const {chromium}=require('playwright'),assert=require('node:assert/strict');
-const url=require('url').pathToFileURL(__dirname+'/index.html').href;
+const url=require('url').pathToFileURL(__dirname+'/../index.html').href;
 const routes={
  student:'home personal opportunities opportunities/urban apply/urban applications applications/media edit/media items items/book items/new posts posts/economics items/economics/edit posts/lamp messages messages/new messages/gb',
  faculty:'home personal recruiting recruiting/new recruiting/urban recruiting/urban/applications recruiting/urban/applications/demo201-201 recruiting/urban-next/edit',

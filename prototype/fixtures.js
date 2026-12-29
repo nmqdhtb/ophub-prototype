@@ -51,7 +51,7 @@ if(!window.hubSession?.locked)window.studentDemo = (() => {
     ['calculator','Máy tính cầm tay','gb',2,'Thư viện','Mình cần máy tính khoa học để học thống kê.','Calculator','open','study'],
     ['drawing','Bộ dụng cụ vẽ kỹ thuật','ml',1,'Ký túc xá B','Muốn đổi lấy sổ vẽ A4.','PenTool','reserved','study']
   ].map(([id,title,owner,kind,location,text,icon,code,group])=>({id,title,owner,kind,location,text,icon,code,group,visible:true,
-    src:itemPhotos[id]?`art/items/${id}.jpg`:'',alt:itemPhotos[id]}));
+    src:itemPhotos[id]?`prototype/art/items/${id}.jpg`:'',alt:itemPhotos[id]}));
   const peers = [
     {id:'ma',name:'Mai Anh',email:'mai.anh@vinuni.edu.vn',unit:'CECS',tone:'internship',unread:true,messages:[{text:'Mình gặp nhau ở sảnh ký túc xá lúc 5 giờ nhé?',time:'10:15'}]},
     {id:'gb',name:'Gia Bảo',email:'gia.bao@vinuni.edu.vn',unit:'CBM',tone:'job',unread:false,messages:[{text:'Cảm ơn bạn, hẹn gặp ở thư viện!',time:'08:45'}]},

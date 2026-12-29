@@ -11,7 +11,7 @@ const {pathToFileURL} = require('node:url');
 (async()=>{
   const root=fs.mkdtempSync(path.join(os.tmpdir(),'oh-editor-'));
   const ds=path.join(root,'design-system');
-  for(const dir of ['design-system','prototype','docs']){
+  for(const dir of ['design-system','prototype','docs','index.html']){
     fs.cpSync(path.resolve(__dirname,'..',dir),path.join(root,dir),{recursive:true,filter:file=>!path.basename(file).startsWith('.')});
   }
   const before=fs.readFileSync(path.join(ds,'p0.tokens.json'),'utf8');
@@ -113,7 +113,7 @@ const {pathToFileURL} = require('node:url');
     await page.keyboard.press('Escape');
     assert.equal((await project()).revision,revision);
     const prot=await page.context().newPage();
-    await prot.goto(base+'/prototype/index.html#home');
+    await prot.goto(base+'/index.html#home');
     await prot.fill('[name=q]','VinUni');
     await click('#save');
     await click('dialog [value=confirm]');

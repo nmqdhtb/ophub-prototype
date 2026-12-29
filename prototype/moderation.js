@@ -45,7 +45,7 @@ function seed(){
  ];
  return sample.map(([section,id,owner,reason,note,details],n)=>({
   code:code(n+1),section,id,owner,sender:'ml',reason,note,at:when(628-n*5),status:'new',events:[],
-  evidence:{details,src:section==='items'?'art/items/book.jpg':''},messageId:section==='messages'?'ml.ma.0':''
+  evidence:{details,src:section==='items'?'prototype/art/items/book.jpg':''},messageId:section==='messages'?'ml.ma.0':''
  }));
 }
 const initial=seed();

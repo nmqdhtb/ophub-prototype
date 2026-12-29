@@ -1304,7 +1304,7 @@ function switchPalette(button){
   renderHeader($('nav [aria-current]')?.dataset.section,route());
   $('[data-palette-toggle]').focus({preventScroll:true});
 }
-const communityArt=()=>root.dataset.palette==='classic'?'art/community.svg#classic':'art/community.svg';
+const communityArt=()=>root.dataset.palette==='classic'?'prototype/art/community.svg#classic':'prototype/art/community.svg';
 function render(){
   hubSession.stamp();
   const page=route();

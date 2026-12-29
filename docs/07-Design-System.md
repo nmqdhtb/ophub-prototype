@@ -2,7 +2,7 @@
 
 **Bản 0.2 · Phương án C đã chốt · Bảng màu mặc định: Cổ điển (`classic`) · Đặc tả triển khai để PO duyệt**
 
-[Mục lục](README.md) · [Living Design System](../design-system/index.html) · [Chỉnh giao diện](../design-system/editor.html) · [Prototype P0](../prototype/index.html) · [Tra cứu token](../design-system/index.html#tokens) · [JSON cho Figma](../design-system/p0.tokens.json) · [CSS](../design-system/p0.css) · [Nhãn Việt–Anh](../design-system/status.json)
+[Mục lục](README.md) · [Living Design System](../design-system/index.html) · [Chỉnh giao diện](../design-system/editor.html) · [Prototype P0](../index.html) · [Tra cứu token](../design-system/index.html#tokens) · [JSON cho Figma](../design-system/p0.tokens.json) · [CSS](../design-system/p0.css) · [Nhãn Việt–Anh](../design-system/status.json)
 
 [Thư viện dùng chung](../design-system/index.html#components) có ví dụ chỉnh sửa trực tiếp, mã sử dụng và token liên quan. [Hướng dẫn tích hợp](../design-system/README.md) giải thích cách cập nhật component và kiểm tra trước khi bàn giao.
 
@@ -34,7 +34,7 @@ Token mô tả hình thức. [status.json](../design-system/status.json) giữ m
 
 ### 3.1. Màu sắc
 
-**Cổ điển (`classic`)** là bảng màu mặc định của sản phẩm, kích hoạt bằng `data-palette="classic"` trên phần tử `<html>`. Trong `p0.tokens.json`, các giá trị gốc ở `:root` lưu đầy đủ hệ màu tách danh mục của chế độ **Tươi sáng (`fresh`)**, còn nhóm `classic` (20 token) ghi đè phần chênh lệch tại `:root[data-palette="classic"]`. Trình dựng kiểm tra đủ 86 cặp tương phản trên cả hai chế độ. Primary Blue `#2E548A` và Secondary Crimson Red `#C83538` dùng chung. Có thể chuyển đổi bảng màu trực tiếp trong [Prototype P0](../prototype/index.html) hoặc [Visual Editor](../design-system/editor.html).
+**Cổ điển (`classic`)** là bảng màu mặc định của sản phẩm, kích hoạt bằng `data-palette="classic"` trên phần tử `<html>`. Trong `p0.tokens.json`, các giá trị gốc ở `:root` lưu đầy đủ hệ màu tách danh mục của chế độ **Tươi sáng (`fresh`)**, còn nhóm `classic` (20 token) ghi đè phần chênh lệch tại `:root[data-palette="classic"]`. Trình dựng kiểm tra đủ 86 cặp tương phản trên cả hai chế độ. Primary Blue `#2E548A` và Secondary Crimson Red `#C83538` dùng chung. Có thể chuyển đổi bảng màu trực tiếp trong [Prototype P0](../index.html) hoặc [Visual Editor](../design-system/editor.html).
 
 | Token dưới `semantic` | Cổ điển (mặc định) | Tươi sáng | Cách dùng |
 | --- | --- | --- | --- |
@@ -267,4 +267,4 @@ Lệnh đầu sinh CSS và [catalog.js](../design-system/catalog.js) cho trang t
 | Dữ liệu | Kiểm tra hồ sơ vừa đổi, đóng sớm, đã rút, mất vai trò, báo cáo chat và bàn giao theo sáu tình huống cuối Screen Inventory. |
 | Bàn giao | Đối chiếu một màu, một kích thước, một thời lượng và một chuỗi tham chiếu trên Figma với trang tra cứu và CSS. |
 
-[Living Design System](../design-system/index.html) và [Prototype P0](../prototype/index.html) minh họa thành phần bằng dữ liệu mẫu. Tải lại để xóa dữ liệu phiên. Chưa tích hợp SSO, tải tệp thật, phân quyền máy chủ hoặc luồng nghiệp vụ đầy đủ.
+[Living Design System](../design-system/index.html) và [Prototype P0](../index.html) minh họa thành phần bằng dữ liệu mẫu. Tải lại để xóa dữ liệu phiên. Chưa tích hợp SSO, tải tệp thật, phân quyền máy chủ hoặc luồng nghiệp vụ đầy đủ.

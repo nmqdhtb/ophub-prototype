@@ -3,7 +3,7 @@ const assert = require('node:assert/strict');
 const {pathToFileURL} = require('node:url');
 const path = require('node:path');
 const {chromium} = require('playwright');
-const url = pathToFileURL(path.join(__dirname, 'index.html')).href;
+const url = pathToFileURL(path.join(__dirname, '..','index.html')).href;
 const unit = 'Viện Khoa học Sức khỏe';
 const list = page => page.locator('.list [data-go]').evaluateAll(
   rows => rows.map(row => row.dataset.go.split('/')[1])

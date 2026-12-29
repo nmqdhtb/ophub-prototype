@@ -305,7 +305,7 @@ function shell(){
 }
 function loadFrame(){
   const prototype=screen!=='components';
-  const path=prototype?'../prototype/index.html':'index.html';
+  const path=prototype?'../index.html':'index.html';
   const frame=document.createElement('iframe');
   frame.title=t('Bản xem trước','Preview');
   frame.addEventListener('load',send);

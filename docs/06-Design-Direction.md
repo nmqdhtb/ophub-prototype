@@ -1,7 +1,7 @@
 # VinUni Opportunity Hub · Design Direction P0
 
 **Phiên bản 1.0 · PO đã chọn C · Tinh gọn, ưu tiên dữ liệu · Bảng màu mặc định: Cổ điển**  
-[Mục lục](README.md) · [Prototype P0](../prototype/index.html) · [Design System](07-Design-System.md) · [Sitemap](04-Sitemap.md) · [Screen Inventory](05-Screen-Inventory.md) · [User Flow](03-User-Flows.md) · [PRD](01-PRD.md)
+[Mục lục](README.md) · [Prototype P0](../index.html) · [Design System](07-Design-System.md) · [Sitemap](04-Sitemap.md) · [Screen Inventory](05-Screen-Inventory.md) · [User Flow](03-User-Flows.md) · [PRD](01-PRD.md)
 
 ## 1. Quyết định thiết kế
 
@@ -32,7 +32,7 @@ PO đã chốt phương án C, giữ hai màu nhận diện chính thức là Pr
 | Kiểm duyệt | Đơn vị, hạn nhận hoặc mã và trạng thái báo cáo | Bằng chứng liên quan, quyết định và lý do |
 | Quản trị | Tài khoản, phạm vi quyền hoặc tin đang tạm dừng | Người phụ trách, điều kiện bàn giao và tác động của thay đổi |
 
-**Các phương án đã so sánh.** A dùng thẻ và ảnh bìa lớn, B dùng tiêu đề serif cùng nền giấy ấm, C dùng hàng gọn và biểu tượng theo loại. [Prototype P0](../prototype/index.html) triển khai hướng C cho toàn bộ 6 vai trò với hai chế độ bảng màu (**Cổ điển** mặc định và **Tươi sáng**).
+**Các phương án đã so sánh.** A dùng thẻ và ảnh bìa lớn, B dùng tiêu đề serif cùng nền giấy ấm, C dùng hàng gọn và biểu tượng theo loại. [Prototype P0](../index.html) triển khai hướng C cho toàn bộ 6 vai trò với hai chế độ bảng màu (**Cổ điển** mặc định và **Tươi sáng**).
 
 ## 3. Ngôn ngữ thị giác
 
@@ -159,7 +159,7 @@ Hộp thoại D01–D12 theo [Screen Inventory](05-Screen-Inventory.md). D02, D0
 
 ## 7. Kiểm tra bản mẫu
 
-Mở [Prototype P0](../prototype/index.html) trong trình duyệt. Bản mẫu chạy ngoại tuyến, dùng dữ liệu giả định và đặt lại khi tải lại trang.
+Mở [Prototype P0](../index.html) trong trình duyệt. Bản mẫu chạy ngoại tuyến, dùng dữ liệu giả định và đặt lại khi tải lại trang.
 
 1. **Tìm cơ hội.** Gõ `du lieu`, kiểm tra tên tin, đơn vị và hạn. Thử từ khóa không khớp rồi xóa lọc. Đổi EN và VI để kiểm tra phần giao diện và nội dung gốc.
 2. **Thử trên điện thoại.** Chọn biểu tượng điện thoại để xem ở 390 px. Chọn sắp xếp theo hạn, mở một tin ở cuối danh sách rồi quay lại bằng nút trong ứng dụng. Kiểm tra thứ tự, vị trí và tiêu điểm.

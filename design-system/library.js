@@ -54,7 +54,7 @@ function shell(){
   $('#top').innerHTML=mini('nav','Panel',t('Đóng mở điều hướng','Toggle navigation'))+
     `<div class="crumb"><span>${group||'Design System'}${I('ChevronRight')}</span>${pages[page][0]}</div>
     <button data-act="lang" title="${t('English','Tiếng Việt')}">${I('Globe')}${lang.toUpperCase()} <span> / </span> ${t('EN','VI')}</button>
-    <a class="proto" href="../prototype/index.html" target="_blank" rel="noopener">${t('Mở prototype','Prototype')}${I('ArrowUpRight')}</a>`;
+    <a class="proto" href="../index.html" target="_blank" rel="noopener">${t('Mở prototype','Prototype')}${I('ArrowUpRight')}</a>`;
   document.title=pages[page][0]+' · Opportunity Hub Design System';
   const active=$('#nav [aria-current]');
   if(active.offsetTop<$('#nav').scrollTop||active.offsetTop+active.offsetHeight>$('#nav').scrollTop+$('#nav').clientHeight)$('#nav').scrollTop=active.offsetTop-80;
@@ -167,7 +167,7 @@ function start(){
     section(t('1. Nạp thư viện','1. Load the library'))+`<p>${t('Giữ thư mục design-system cạnh tệp HTML. Đặt đoạn sau trong phần thân trang.','Keep design-system beside your HTML file. Insert the following in the body.')}</p>`+codeBlock(setup)+
     section(t('2. Chèn thành phần','2. Render a component'))+`<p>${t('Chọn thành phần, thử thuộc tính và chép mã JavaScript vào sau đoạn trên, trong thẻ script. Gắn sự kiện và kiểm tra quyền trong ứng dụng.','Choose a component and its properties. Put the JavaScript example in a script tag after the setup. Connect handlers and enforce permissions in the application.')}</p>`+
     codeBlock(snippet('Button',stories.Button.props))+
-    `<a class="guide" href="../prototype/index.html">${t('Thử luồng ứng tuyển trên Prototype P0','Try the application flow in Prototype P0')} ${I('ArrowRight')}</a>`+
+    `<a class="guide" href="../index.html">${t('Thử luồng ứng tuyển trên Prototype P0','Try the application flow in Prototype P0')} ${I('ArrowRight')}</a>`+
     section(t('3. Cập nhật token','3. Update tokens'))+`<p>${t('Chỉnh p0.tokens.json hoặc status.json rồi chạy từ thư mục gốc. Nếu kiểm tra thành công, tải lại trang để xem kết quả.','Edit p0.tokens.json or status.json, then run from the project root. Reload after checks pass.')}</p>`+codeBlock('python3 design-system/build.py\npython3 design-system/build.py --check')+
     `<div class="tools">${['p0.css','p0.tokens.json','status.json','components.js','components.css','icons.js','catalog.js'].map(k=>`<a download href="${k}">${k}</a>`).join('')}</div>`;
 }
