@@ -1,0 +1,16 @@
+<svg id="classic" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 200" fill="none">
+          <style>
+            :target .mint{fill:#D7E2F1}
+            :target .gold{fill:#FFE1C1}
+            :target .navy{fill:#1D3860}
+          </style>
+          <circle cx="207" cy="99" r="96" fill="#FFFFFF" opacity=".85"/>
+          <circle class="mint" cx="88" cy="157" r="24" fill="#CEF8F5"/>
+          <circle class="gold" cx="326" cy="45" r="17" fill="#FFB324"/>
+          <path d="M74 98Q201 2 331 94" stroke="#2E548A" stroke-width="2" stroke-dasharray="6 6" opacity=".72"/>
+          <path d="M106 143Q201 193 302 134" stroke="#C83538" stroke-width="2" stroke-dasharray="6 6"/>
+          <g fill="#2E548A"><circle cx="156" cy="112" r="17" opacity=".22"/><path d="M133 167C133 124 179 124 179 167Z"/></g>
+          <g class="navy" fill="#192F59"><circle cx="248" cy="111" r="18" opacity=".3"/><path d="M224 167C224 123 272 123 272 167Z"/><circle cx="202" cy="96" r="21"/></g>
+          <g fill="#FFE1C1"><circle cx="202" cy="99" r="14"/><circle cx="156" cy="109" r="11"/><circle cx="248" cy="108" r="11"/></g>
+          <path d="M172 169C172 111 232 111 232 169Z" fill="#C83538"/>
+        </svg>

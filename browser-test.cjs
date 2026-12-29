@@ -1,0 +1,354 @@
+// From the project root, run node prototype/browser-test.cjs with Playwright.
+const assert=require('node:assert/strict');
+const path=require('node:path');
+const {pathToFileURL}=require('node:url');
+const {chromium}=require('playwright');
+const url=pathToFileURL(path.join(__dirname,'index.html')).href;
+(async()=>{
+ const browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH});
+ try{
+  const p=await browser.newPage();
+  p.setDefaultTimeout(3000);
+  const errors=[];
+  p.on('pageerror',e=>{errors.push(e.message);console.error(e.message)});
+  const click=s=>p.locator(s).first().click();
+  const has=async (s,re)=>assert.match(await p.locator(s).first().innerText(),re);
+  const home=()=>click('.oh-hub');
+  const fit=async description=>{
+    const diff=await p.evaluate(()=>document.documentElement.scrollWidth-innerWidth);
+    assert.ok(diff<=1,description+' overflow '+diff);
+  };
+  const hoverCards=async()=>{
+    const rows=p.locator('.oh-list-card > button.oh-row');
+    assert.equal(await rows.count(),3);
+    for(const row of await rows.all()){
+      await row.scrollIntoViewIfNeeded();
+      const metrics=()=>row.evaluate(el=>[el.offsetWidth,el.offsetHeight,el.querySelector('.oh-thumb').offsetLeft]);
+      const before=await metrics();
+      await row.hover();
+      assert.deepEqual(await metrics(),before);
+      assert.ok(await row.evaluate(el=>{
+        const bg=getComputedStyle(el,'::before'),style=getComputedStyle(el);
+        return bg.content!=='none'&&[bg.left,bg.right,bg.top,bg.bottom,bg.borderRadius].every(v=>parseFloat(v)>0)
+          &&bg.backgroundColor!==style.backgroundColor&&bg.pointerEvents==='none';
+      }));
+    }
+    await rows.nth(1).focus();
+    await p.keyboard.press('Tab');
+    assert.ok(await rows.last().evaluate(el=>{
+      const bounds=el.getBoundingClientRect(),card=el.parentElement.getBoundingClientRect();
+      const style=getComputedStyle(el);
+      const gap=card.bottom-bounds.bottom;
+      return el.matches(':focus-visible')&&gap>=bounds.left-card.left-1
+        &&gap>parseFloat(style.outlineWidth)+parseFloat(style.outlineOffset);
+    }),'Last application and focus ring fit within the card');
+    await p.mouse.move(0,0);
+    await p.evaluate(()=>scrollTo(0,0));
+  };
+  for(const width of [360,620,621,820,821,1110,1111,1280]){
+    await p.setViewportSize({width,height:800});
+    for(const lang of ['vi','en']){
+      await p.goto(url+'?lang='+lang+'#edit/media');
+      assert.ok(await p.locator('[name=cv]').isChecked());
+      assert.ok(await p.locator('#cv-status').isHidden());
+      const editReview=await p.locator('#review').boundingBox();
+      assert.ok(editReview.y+editReview.height <= (width<=820?(await p.locator('nav').boundingBox()).y:800),'Review '+width+lang);
+      await p.goto(url+'?account=student&lang='+lang);
+      await p.waitForSelector('.welcome');
+      assert.equal(await p.innerText('#campus-title'),lang==='vi'?'Đồ cũ':'Item exchange');
+      assert.equal(await p.innerText('nav [data-section=items] span'),lang==='vi'?'Đồ cũ':'Items');
+      assert.equal(await p.locator('footer a').count(),0);
+      assert.ok(await p.locator('footer #reset-demo').isVisible());
+      const themeButton=p.locator('[data-palette-toggle]');
+      const palette=()=>p.locator('html').getAttribute('data-palette');
+      const tileColor=()=>p.locator('#category-internship .oh-thumb').evaluate(el=>getComputedStyle(el).color);
+      assert.equal(await palette(),'classic');
+      assert.equal(await tileColor(),'rgb(200, 53, 56)');
+      if([360,1280].includes(width))await hoverCards();
+      await p.fill('.welcome input','VinUni');
+      await themeButton.press('Enter');
+      assert.equal(await palette(),'fresh');
+      assert.equal(await tileColor(),'rgb(103, 51, 197)');
+      assert.equal(await p.inputValue('.welcome input'),'VinUni');
+      assert.equal(await themeButton.evaluate(el=>el===document.activeElement),true);
+      if([360,1280].includes(width))await hoverCards();
+      await p.fill('.welcome input','');
+      await click('nav [data-section=items]');
+      assert.equal(await palette(),'fresh');
+      await p.reload();
+      await p.waitForSelector('#item-filters');
+      assert.equal(await palette(),'fresh');
+      await p.goBack();
+      await p.waitForSelector('.welcome');
+      await themeButton.press('Space');
+      assert.equal(await palette(),'classic');
+      await p.evaluate(()=>document.fonts.ready);
+      await fit('palette '+lang+width);
+      assert.equal(await p.locator('.welcome .open-count:visible').count(),1);
+      assert.equal(await p.locator('nav button').count(),5);
+      assert.equal(await p.locator('.feed .oh-row').count(),5);
+      assert.equal(await p.locator('main [data-go=posts]:visible').count(),1);
+      assert.equal(await p.locator('.discovery button:visible').count(),5);
+      assert.ok(await p.locator('.discovery button').evaluateAll(buttons=>buttons.every(button=>{
+        const rect=button.getBoundingClientRect();
+        return rect.height>=44 && rect.left>=0 && rect.right<=innerWidth && button.scrollWidth<=button.clientWidth+1;
+      })),'Category shortcuts '+lang+width);
+      assert.equal(await p.locator('aside .panel-title:visible').count(),2);
+      assert.equal(await p.locator('nav [aria-current]').getAttribute('data-section'),'home');
+      await has('.welcome .open-count',lang==='vi'?/9 cơ hội đang mở/:/9 open opportunities/);
+      if(width<=620){
+        const third=await p.locator('.feed .oh-row').nth(2).boundingBox();
+        const dock=await p.locator('nav').boundingBox();
+        assert.ok(third.y+third.height<=dock.y,'Three full opportunities above mobile navigation');
+        const search=await p.locator('.welcome form').boundingBox();
+        const greeting=await p.locator('.welcome>.intro').boundingBox();
+        assert.ok(search.y>=greeting.y+greeting.height);
+      }
+      if(width>=1111)assert.ok((await p.locator('header').first().boundingBox()).height<=80);
+      assert.equal(await p.locator('.campus-date').isVisible(),width>940);
+      await fit(width+' '+lang);
+      if(width<=820){
+        assert.ok(await p.locator('nav button>span').evaluateAll(labels=>labels.every(el=>
+          el.offsetHeight<=parseFloat(getComputedStyle(el).lineHeight)+1)),'Single-line navigation '+lang+width);
+      }
+      if(width===360||width===1280){
+        await p.evaluate(()=>document.fonts.ready);
+        assert.ok(await p.evaluate(()=>document.fonts.check('700 16px Montserrat')&&getComputedStyle(document.body).fontFamily.includes('Montserrat')));
+        const paint=(q,prop)=>p.locator(q).first().evaluate((el,k)=>getComputedStyle(el)[k],prop);
+        await p.mouse.move(1,1);
+        assert.equal(await paint('.welcome [type=submit]','backgroundColor'),'rgb(200, 53, 56)');
+        assert.equal(await paint('.oh-highlight','color'),'rgb(200, 53, 56)');
+        if(width===1280)assert.equal(await paint('.feed>.oh-primary','backgroundColor'),'rgb(46, 84, 138)');
+        assert.equal(await p.locator('.discovery button').count(),5);
+        assert.equal(await p.locator('.welcome [data-go=items],.discovery .oh-listing,aside .oh-photo').count(),0);
+        assert.equal(await p.locator('.campus-sharing .oh-photo').count(),4);
+        assert.equal(await p.locator('.campus-sharing [data-go="items/drawing"]').count(),0);
+        assert.ok(await p.locator('.campus-sharing').evaluate(el=>['.feed','aside'].every(q=>
+          el.getBoundingClientRect().top>=document.querySelector(q).getBoundingClientRect().bottom)));
+        if(width===360)assert.ok(await p.locator('.portal .feed .heading h2').evaluate(el=>el.offsetHeight<36));
+        await click('#category-activity');
+        assert.ok(await p.isEnabled('#clear'));
+        assert.equal(await p.locator('.list [data-go="opportunities/green"]').count(),1);
+        await p.goBack();
+        await p.waitForSelector('#category-research');
+        await p.waitForSelector('#category-activity:focus');
+        await p.locator('#category-research').focus();
+        await p.keyboard.press('Enter');
+        await p.waitForSelector('#filters');
+        assert.ok(await p.locator('.list [data-go="opportunities/urban"]').count());
+        assert.equal(await p.locator('.list [data-go="opportunities/green"]').count(),0);
+        await p.goBack();
+        await click('.campus-sharing [data-go="items/lamp"]');
+        await p.waitForSelector('.detail[data-id=lamp]');
+        const cover=p.locator('.item-sheet button.oh-media');
+        assert.ok(await cover.locator('img').evaluate(async img=>{await img.decode();return img.naturalWidth>0}));
+        await cover.press('Enter');
+        await p.waitForSelector('.item-sheet dialog[open] img');
+        await p.keyboard.press('Escape');
+        await p.waitForSelector('.item-sheet button.oh-media:focus');
+        await p.goBack();
+        await p.waitForSelector('.campus-sharing [data-go="items/lamp"]:focus');
+        await click('.campus-sharing [data-go=items]');
+        await p.waitForSelector('#item-filters');
+        await p.goBack();
+        await p.waitForSelector('.welcome');
+      }
+      assert.ok(await p.locator('[name=homeOrder]').evaluate(el=>{
+        const arrow=el.nextElementSibling;
+        const field=el.getBoundingClientRect(),icon=arrow.getBoundingClientRect();
+        return field.right-icon.right>=12 && getComputedStyle(arrow).pointerEvents==='none'
+          && icon.left-field.left>=el.clientWidth-parseFloat(getComputedStyle(el).paddingRight);
+      }),'Inset sort arrow '+lang+width);
+      await p.selectOption('[name=homeOrder]',{index:1});
+      assert.equal(await p.locator('.feed .oh-row').first().getAttribute('data-go'),'opportunities/green');
+      await click('.feed>.oh-primary');
+      assert.equal(await p.locator('[name=sort]').evaluate(el=>el.selectedIndex),1);
+      await p.goBack();
+      await p.waitForSelector('.feed>.oh-primary:focus');
+      assert.equal(await p.locator('[name=homeOrder]').evaluate(el=>el.selectedIndex),1);
+      await click('#category-research');
+      assert.equal(await p.locator('[name=sort]').evaluate(el=>el.selectedIndex),1);
+      await p.goBack();
+      await p.waitForSelector('[name=homeOrder]');
+      await p.selectOption('[name=homeOrder]',{index:0});
+      await p.evaluate(()=>document.querySelector('.feed strong').textContent='Ngày hội nghiên cứu và trao đổi học thuật '.repeat(4));
+      await fit('long text');
+      await click('.feed .oh-row');
+      await p.waitForSelector('.oh-detail');
+      assert.equal(await p.locator('.list').isVisible(),width>820);
+      await fit('detail '+width);
+      await click('#back');
+      await p.waitForSelector('.feed');
+      assert.equal(await p.evaluate(()=>document.activeElement.dataset.go),'opportunities/urban');
+      await click('.heading .oh-btn');
+      await fit('listing '+width);
+      await click('nav [data-section=messages]');
+      assert.equal(await p.locator('.oh-unread').count(),1);
+      await click('.oh-row');
+      assert.equal(await p.locator('.oh-unread').count(),0);
+      await fit('messages '+width);
+      assert.equal(await p.locator('.mailbox .inbox').count(),Number(width>820));
+      const send=await p.locator('.conversation [type=submit]').boundingBox();
+      const limit=width>820?800:(await p.locator('nav').boundingBox()).y;
+      assert.ok(send.y+send.height<=limit,'Composer visible at '+width);
+      await p.fill('[name=message]','Nội dung '.repeat(80));
+      await p.keyboard.press('Enter');
+      await fit('long message '+width);
+      const log=p.locator('.thread-log');
+      assert.ok(await log.evaluate(el=>el.scrollHeight-el.scrollTop-el.clientHeight<2));
+      if(width>820)assert.match(await p.locator('.inbox .oh-row').first().innerText(),/Nội dung/);
+      await click('nav [data-section=personal]');
+      await fit('profile '+width);
+      assert.equal(await p.locator('.profile-lists .oh-row').count(),5);
+      assert.ok(await p.locator('.profile-lists>section').evaluateAll(cards=>cards.every(card=>{
+        const left=q=>card.querySelector(q).getBoundingClientRect().left;
+        return Math.abs(left('h2 svg')-left('.oh-thumb'))<1 && Math.abs(left('h2 svg')-left('.oh-btn'))<1;
+      })),'Profile card alignment '+lang+width);
+      await click('.profile-lists [data-go="applications/media"]');
+      const record=await p.locator('.application-layout > section.oh-card').boundingBox();
+      const timeline=await p.locator('.app-history').boundingBox();
+      assert.ok(width>820?timeline.x>=record.x+record.width:timeline.y>=record.y+record.height);
+      await fit('timeline '+width);
+      await p.goto(url+'?lang='+lang+'#apply/urban');
+      const review=await p.locator('#review').boundingBox();
+      assert.ok(review.y+review.height<=limit,'Review visible at '+width);
+      await fit('application '+width);
+    }
+  }
+  await p.goto(url+'#messages/ma');
+  await p.fill('[name=message]','Bản nháp');
+  for(const width of [820,821]){
+    await p.setViewportSize({width,height:800});
+    await p.waitForFunction(()=>!!document.querySelector('.mailbox .inbox')===(innerWidth>820));
+    await p.waitForSelector('[name=message]:focus');
+    assert.equal(await p.inputValue('[name=message]'),'Bản nháp');
+  }
+  console.log('VI/EN, home, details, personal, messages, long labels and back at 8 widths OK');
+  for(const width of [360,1280]){
+    await p.setViewportSize({width,height:780});
+    await p.goto(url+'?account=student');
+    await p.fill('[name=q]','du lieu');
+    await p.keyboard.press('Enter');
+    await p.waitForSelector('#filters');
+    await has('.list',/dữ liệu/);
+    await p.goBack();
+    await p.waitForSelector('.welcome input:focus');
+    assert.equal(await p.inputValue('.welcome input'),'du lieu');
+    await p.keyboard.press('Enter');
+    await p.waitForSelector('#filters');
+    await p.fill('[name=q]','abc-xyz');
+    await click('#no-results button');
+    await p.selectOption('[name=category]',{index:1});
+    await p.selectOption('[name=sort]',{index:1});
+    await has('.list button',/khí hậu/);
+    await click('.list button');
+    await p.goBack();
+    await p.waitForSelector('.list button');
+    assert.equal(await p.inputValue('[name=category]'),'Nghiên cứu');
+    assert.equal(await p.inputValue('[name=sort]'),'Hạn gần nhất');
+    await home();
+    await click('.feed .oh-row');
+    await click('#apply');
+    await p.fill('textarea','Bản nháp của mình');
+    await home();
+    await fit('Home with unfinished application '+width);
+    await click('.portal .drafts [data-go="apply/urban"]');
+    assert.equal(await p.inputValue('textarea'),'Bản nháp của mình');
+    await click('#review');
+    await has('#cv-error',/CV/);
+    await click('[data-language]');
+    assert.equal(await p.inputValue('textarea'),'Bản nháp của mình');
+    await click('[name=cv]');
+    await click('#review');
+    await p.keyboard.press('Escape');
+    assert.equal(await p.inputValue('textarea'),'Bản nháp của mình');
+    await click('#review');
+    await click('[value=confirm]');
+    await p.waitForSelector('#withdraw');
+    await has('main',/UT-104/);
+    await home();
+    assert.equal(await p.locator('.portal .drafts').count(),0);
+    await has('aside button.oh-row',/dữ liệu đô thị/);
+    await click('aside button.oh-row');
+    await click('#withdraw');
+    await click('[value=confirm]');
+    await p.waitForSelector('main .oh-badge:text("Withdrawn")');
+    await home();
+    await click('.feed .oh-row');
+    await click('#apply');
+    assert.equal(await p.locator('#withdraw').count(),0);
+    await home();
+    await click('[data-go=applications]:visible');
+    await has('main h1',/My applications/);
+    await home();
+    await click('[data-go=posts]:visible');
+    await click('.oh-row');
+    await has('main',/Kinh tế vi mô/);
+    await click('[data-section=items]');
+    await click('.list .oh-row');
+    await click('.detail [data-go^=messages]');
+    await p.fill('[name=message]','   ');
+    assert.ok(await p.isDisabled('form button'));
+    await p.fill('[name=message]','Xin chào!');
+    assert.ok(await p.isEnabled('form button'));
+    await click('[data-language]');
+    await p.keyboard.press('Tab');
+    await click('form button');
+    await has('.oh-out',/Xin chào!/);
+    await p.waitForSelector('[name=message]:focus');
+    assert.ok(await p.isDisabled('form button'));
+    await click('[data-section=messages]');
+    await click('[data-go="messages/gb"]');
+    await p.fill('[name=message]','Hẹn gặp lại');
+    await p.keyboard.press('Enter');
+    await p.keyboard.press('Enter');
+    assert.equal(await p.locator('[role=log] .oh-out').count(),1);
+    await click('#back');
+    await p.waitForSelector('[data-go="messages/gb"]:focus');
+    assert.equal(await p.locator('main [data-go]').first().getAttribute('data-go'),'messages/gb');
+    // Each viewport starts with the same three applications, even across reloads.
+    await click('#reset-demo');
+    await click('dialog[open] [value=confirm]');
+    await p.waitForSelector('.welcome');
+    assert.equal(await p.evaluate(()=>studentDemo.applications.length),3);
+    console.log('Discovery, submission, withdrawal, my posts, chat',width,'OK');
+  }
+  await p.setViewportSize({width:360,height:800});
+  await p.goto(url+'?account=student');
+  const name='Nguyễn Thị Minh Linh <Anh>';
+  await p.evaluate(name=>{
+    studentDemo.me.name=name;
+    studentDemo.jobs.slice(1).forEach(job=>job.visible=false);
+  },name);
+  await click('[data-language]');
+  assert.equal(await p.innerText('.welcome h1'),'Hi, '+name+'!');
+  await has('.welcome .open-count',/1 open opportunity/);
+  await fit('Long student name');
+  await p.goto(url+'?state=empty');
+  await has('.welcome p',/Chưa có/);
+  assert.equal(await p.locator('.feed .oh-row').count(),0);
+  await p.goto(url+'?state=loading');
+  await p.waitForSelector('.welcome');
+  await p.goto(url+'?state=error');
+  await click('.oh-empty button');
+  await p.waitForSelector('.welcome');
+  await p.goto(url+'?state=expired');
+  assert.equal(await p.locator('nav,.feed,.oh-row').count(),0);
+  await p.goto(url+'#posts/lamp');
+  assert.doesNotMatch(await p.innerText('main'),/Đèn học/);
+  await p.goto(url+'#opportunities/urban');
+  await p.evaluate(()=>{studentDemo.jobs[0].visible=false});
+  await click('#apply');
+  assert.doesNotMatch(await p.innerText('main'),/nghiên cứu dữ liệu/);
+  await p.goto(url+'#opportunities/design');
+  await click('#apply');
+  await click('[name=cv]');
+  await click('#review');
+  await p.evaluate(()=>{studentDemo.jobs[1].open=false});
+  await click('[value=confirm]');
+  await p.waitForSelector('.oh-empty');
+  assert.equal(await p.evaluate(()=>studentDemo.applications.length),3);
+  assert.deepEqual(errors,[]);
+  console.log('Loading, empty, retry and blocked records OK');
+ }finally{await browser.close()}
+})().catch(err=>{console.error(err);process.exitCode=1});

@@ -1,0 +1,76 @@
+/* DO01, CN02 */
+.post-heading,.post-toolbar,.post-history,.post-decisions,.post-note{display:flex;align-items:center;gap:var(--s3)}
+.post-heading,.post-toolbar{justify-content:space-between;flex-wrap:wrap}
+.post-toolbar{margin-bottom:var(--s4)}
+.post-toolbar .oh-field{width:auto;min-width:0}
+.post-index .tracking-list,.post-editor{overflow-wrap:anywhere}
+.post-editor{max-width:calc(var(--oh-semantic-layout-max) * .8);margin:auto}
+.post-editor>.oh-alert{margin-bottom:var(--s4)}
+.post-layout,.post-fields,.post-pair,.post-kinds{display:grid;min-width:0;gap:var(--s4)}
+.post-layout{grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);align-items:start;gap:var(--s5)}
+.post-kinds{grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s1);background:var(--oh-semantic-surface-hover);border-radius:var(--radius);padding:var(--s1)}
+.post-pair{grid-template-columns:repeat(2,minmax(0,1fr))}
+.post-kinds .oh-btn{padding-inline:var(--s1)}
+.post-photo,.post-controls{gap:var(--s3);align-content:start}
+.post-note{padding:var(--s4);border-radius:var(--radius);background:var(--oh-semantic-category-job-surface);align-items:start}
+.post-note p,.post-history h2{font-size:var(--oh-semantic-type-meta-size)}
+.post-note .oh-icon{flex:none;color:var(--oh-semantic-text-link)}
+.post-decisions{justify-content:flex-end}
+.post-history{border-top:var(--line);padding-top:var(--s4);flex-wrap:wrap;gap:var(--s2)}
+.post-history h2{width:100%}
+.post-history>.oh-icon{color:var(--muted)}
+.listing-picture{display:block;max-height:calc(5 * var(--s10));width:100%;object-fit:contain;border-radius:var(--radius);background:var(--oh-semantic-surface-hover)}
+.oh-confirm-body>.listing-picture{margin-bottom:var(--s4)}
+.oh-confirm-body>.oh-choice{margin-top:var(--s3)}
+.oh-confirm-body:has(.oh-choice) dd,.post-editor .item-sheet>p{white-space:pre-wrap;overflow-wrap:anywhere}
+.post-editor .item-actions:empty{display:none}
+@media(min-width:821px){
+  .browse.opened .post-heading{margin-right:calc(var(--s10) * 3)}
+}
+@media(max-width:820px){
+  .post-layout{grid-template-columns:minmax(0,1fr);gap:var(--s3)}
+  .post-fields,.post-pair{gap:var(--s3)}
+  .post-decisions>*{flex:1}
+  .post-heading h1 .section-icon,.post-index h1 .section-icon{display:none}
+  .post-index .tracking-head,.post-toolbar,.post-heading{gap:var(--s2)}
+  .post-toolbar .oh-field{flex:1}
+  .post-toolbar .oh-btn{padding-inline:var(--s1)}
+}
+@media(max-width:620px){
+  .post-pair{grid-template-columns:minmax(0,1fr)}
+  .post-heading h1,.post-index h1,.post-editor h1{font-size:var(--oh-semantic-type-section-size)}
+  .post-editor h1 .section-icon{display:none}
+  .post-kinds .oh-btn{font-size:var(--oh-semantic-type-meta-size)}
+}
+.thread-title #block-peer{margin-inline-start:auto;padding-inline:var(--s2)}
+.bubble .meta:has([data-report]){display:flex;align-items:center;gap:var(--s1)}
+.oh-confirm-body .oh-field+.oh-field{margin-top:var(--s4)}
+.oh-confirm [hidden]{display:none}
+@media(max-width:620px){
+  .thread-title:has(#block-peer) .contact-mark{display:none}
+  .thread-title:has(#block-peer){gap:var(--s1)}
+  .post-layout .item-sheet{gap:var(--s2)}
+  .post-layout .item-sheet{--oh-component-media-item-cover:calc(3 * var(--s10))}
+  .post-controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s2)}
+  .post-controls>:is(.post-history,:only-of-type){grid-column:1/-1}
+  .post-controls .oh-btn{padding-inline:var(--s2)}
+}
+.post-links{display:flex;align-items:center;gap:var(--s2)}
+@media(max-width:620px){
+  .post-links .oh-text{padding-inline:var(--s1)}
+  .post-heading{row-gap:var(--s1)}
+  .post-links .oh-text .oh-icon{display:none}
+  .post-links{margin-left:auto}
+}
+.post-photo .oh-field{gap:var(--s2)}
+@media(max-width:820px) and (min-height:620px){
+  .post-decisions{
+    position:sticky;
+    bottom:calc(var(--oh-component-nav-mobile-height) + env(safe-area-inset-bottom));
+    background:var(--oh-semantic-surface-page);
+    border-top:var(--line);
+    padding-block:var(--s2);
+    z-index:1;
+  }
+  #listing-form :is(.oh-field,fieldset,input,textarea,select,button){scroll-margin-bottom:calc(var(--oh-semantic-size-touch) + var(--s5))}
+}
