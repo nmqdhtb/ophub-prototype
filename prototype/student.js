@@ -1294,6 +1294,7 @@ function setRail(compact){
   const toggle=rail.querySelector('.oh-rail-toggle');
   toggle.setAttribute('aria-expanded',String(!compact));
   toggle.setAttribute('aria-label',compact?toggle.dataset.expand:toggle.dataset.collapse);
+  toggle.title=toggle.getAttribute('aria-label');
 }
 narrowRail.addEventListener('change',()=>setRail(narrowRail.matches));
 $('#header').addEventListener('keydown',e=>{

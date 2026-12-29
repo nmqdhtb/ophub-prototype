@@ -543,7 +543,7 @@ button.oh-item-cover img{object-position:center 44%}
 :root[data-palette=classic] .oh-placeholder{background:var(--oh-bg)}
 
 /* AppShell keeps the same five destinations in the mobile dock. */
-.oh-rail,.oh-rail-scroll{display:contents}
+.oh-rail,.oh-rail-scroll,.oh-rail-tools{display:contents}
 .oh-shell .oh-rail :is(.oh-rail-toggle,.oh-rail-name,.oh-rail-search,[data-rail-find],.oh-rail-end){display:none}
 @media (min-width:821px){
   :root{
@@ -557,9 +557,9 @@ button.oh-item-cover img{object-position:center 44%}
     background:var(--oh-component-nav-surface);border-inline-end:var(--oh-semantic-stroke-divider) solid var(--oh-semantic-border-divider)
   }
   .oh-rail[data-compact=true]{width:var(--rail-small)}
-  .oh-dock .oh-rail{position:fixed;inset:0 auto 0 0;z-index:5;box-shadow:var(--panel-depth)}
+  .oh-dock .oh-rail{display:flex;flex-direction:column;position:fixed;inset:0 auto 0 0;z-index:5;box-shadow:var(--panel-depth)}
   .oh-rail-scroll{
-    display:flex;flex-direction:column;gap:var(--oh-semantic-space-x12);height:100%;overflow:auto;
+    display:flex;flex-direction:column;gap:var(--oh-semantic-space-x12);flex:1;min-height:0;overflow:auto;
     box-sizing:border-box;padding:var(--oh-semantic-space-x16)
   }
   .oh-branded.oh-sidebar.oh-dock{min-height:0;padding:0}
@@ -575,7 +575,13 @@ button.oh-item-cover img{object-position:center 44%}
     gap:var(--oh-semantic-space-x12);padding-top:var(--oh-semantic-space-x16);
     border-top:var(--oh-semantic-stroke-divider) solid var(--oh-semantic-border-divider)
   }
-  .oh-rail .oh-user [data-language]{grid-area:1/1}
+  .oh-rail .oh-rail-tools{display:flex;grid-column:1/-1;gap:var(--oh-semantic-space-x8)}
+  .oh-branded.oh-sidebar .oh-rail .oh-rail-tools button{flex:1;min-width:var(--oh-semantic-size-touch)}
+  .oh-branded.oh-sidebar .oh-rail .oh-rail-tools [data-palette-toggle] span{display:none}
+  .oh-rail .oh-user [data-language]{order:1}
+  .oh-rail .oh-user [data-palette-toggle]{order:2}
+  .oh-rail .oh-user .oh-rail-toggle{order:3}
+  .oh-rail[data-compact=true] .oh-rail-tools{flex-direction:column;width:100%}
   .oh-branded.oh-sidebar .oh-rail .oh-user [data-palette-toggle]{
     grid-area:1/2;min-width:var(--oh-semantic-size-touch);padding:0
   }
@@ -591,11 +597,10 @@ button.oh-item-cover img{object-position:center 44%}
   .oh-branded.oh-sidebar .oh-rail .oh-user [data-language] .oh-icon{display:none}
   .oh-branded.oh-sidebar .oh-rail[data-compact=true] :is(.oh-role:not(:has(select)),.oh-hub>span,[data-palette-toggle] span){display:none}
   .oh-shell .oh-rail .oh-rail-toggle{
-    display:flex;position:absolute;z-index:1;top:var(--oh-semantic-space-x20);right:0;transform:translateX(50%);
-    width:var(--oh-semantic-size-touch);padding:0;border:0;background:transparent;color:var(--oh-semantic-text-inverse)
+    display:flex;justify-content:center;padding:0;border:0;border-radius:var(--oh-component-button-radius);
+    background:var(--oh-semantic-surface-selected);color:var(--oh-semantic-text-link)
   }
-  .oh-rail-toggle .oh-icon{background:var(--oh-component-nav-active);padding:var(--oh-semantic-space-x4);border-radius:50%;box-sizing:content-box}
-  .oh-rail-toggle:hover .oh-icon{background:var(--oh-semantic-action-hover)}
+  .oh-shell .oh-rail .oh-rail-toggle:hover{background:var(--oh-semantic-surface-hover)}
   .oh-shell .oh-rail[data-compact=false] .oh-rail-search{display:block}
   .oh-rail-search input[type=search],.oh-shell .oh-rail [data-rail-find]{background:var(--oh-semantic-surface-hover);border-color:transparent}
   .oh-branded.oh-sidebar .oh-rail nav{
@@ -612,7 +617,6 @@ button.oh-item-cover img{object-position:center 44%}
   .oh-branded.oh-sidebar .oh-rail-scroll :is(nav button,[data-rail-logout],[data-rail-find]):not([aria-current]):hover{background:var(--oh-semantic-surface-selected);color:var(--oh-semantic-text-link)}
   .oh-branded.oh-sidebar .oh-rail-scroll button[aria-current]{background:var(--oh-component-nav-active);color:var(--oh-semantic-text-inverse)}
   .oh-shell .oh-rail .oh-rail-end{display:block}
-  .oh-rail[data-compact=true] .oh-rail-toggle svg{transform:rotate(180deg)}
   .oh-branded.oh-sidebar .oh-rail[data-compact=true] .oh-rail-scroll :is(nav button,[data-rail-logout],[data-rail-find]){display:flex;justify-content:center;padding-inline:0}
   .oh-shell .oh-rail[data-compact=true] nav button span,.oh-rail[data-compact=true] [data-rail-logout] span{position:absolute;inset:0;font-size:0;color:transparent;pointer-events:none}
   .oh-rail[data-compact=true] .oh-unread{top:var(--oh-semantic-space-x4);right:var(--oh-semantic-space-x4)}
