@@ -1,0 +1,21 @@
+{
+  "home-search": ["accent", "Trang chủ · Tìm ngay", "Home · Search"],
+  "home-query": ["field", "Trang chủ · Ô tìm kiếm", "Home · Search input"],
+  "home-all": ["text", "Trang chủ · Xem tất cả", "Home · View all"],
+  "home-applications": ["card", "Trang chủ · Ứng tuyển của tôi", "Home · My applications"],
+  "home-posts": ["card", "Trang chủ · Tin của tôi", "Home · My posts"],
+  "home-nav": ["nav", "Trang chủ · Điều hướng", "Home · Navigation"],
+  "opportunities-query": ["field", "Cơ hội · Từ khóa", "Opportunities · Keyword"],
+  "opportunities-clear": ["text", "Cơ hội · Xóa lọc", "Opportunities · Reset filters"],
+  "opportunities-apply": ["primary", "Chi tiết cơ hội · Ứng tuyển", "Opportunity details · Apply"],
+  "opportunities-view": ["primary", "Chi tiết cơ hội · Xem hồ sơ", "Opportunity details · View application"],
+  "items-query": ["field", "Đồ cũ · Ô tìm kiếm", "Exchange · Search input"],
+  "items-message": ["primary", "Chi tiết đồ cũ · Nhắn tin", "Item details · Message"],
+  "application-review": ["primary", "Ứng tuyển · Xem lại", "Application · Review"],
+  "application-intro": ["field", "Ứng tuyển · Lời giới thiệu", "Application · Introduction"],
+  "application-withdraw": ["danger", "Hồ sơ · Rút hồ sơ", "Application · Withdraw"],
+  "messages-send": ["primary", "Tin nhắn · Gửi", "Messages · Send"],
+  "messages-compose": ["field", "Tin nhắn · Ô soạn tin", "Messages · Compose"],
+  "profile-applications": ["outline", "Cá nhân · Ứng tuyển của tôi", "Profile · My applications"],
+  "profile-posts": ["outline", "Cá nhân · Tin của tôi", "Profile · My posts"]
+}

@@ -1,0 +1,34 @@
+{
+  "opportunity": {
+    "draft": ["Nháp", "Draft", "neutral"],
+    "pending": ["Chờ duyệt", "Pending approval", "warning"],
+    "revision": ["Cần sửa", "Changes requested", "attention"],
+    "open": ["Đang mở", "Open", "success"],
+    "closed": ["Đã đóng", "Closed", "neutral"],
+    "hidden": ["Bị ẩn", "Hidden", "attention"]
+  },
+  "application": {
+    "submitted": ["Đã nộp", "Submitted", "info"],
+    "reviewing": ["Đang xem xét", "Under review", "warning"],
+    "selected": ["Được chọn", "Selected", "success"],
+    "declined": ["Không được chọn", "Not selected", "attention"],
+    "withdrawn": ["Đã rút", "Withdrawn", "neutral"]
+  },
+  "item": {
+    "draft": ["Nháp", "Draft", "neutral"],
+    "open": ["Đang mở", "Open", "success"],
+    "reserved": ["Đã hẹn", "Reserved", "warning"],
+    "completed": ["Hoàn tất", "Completed", "success"],
+    "cancelled": ["Đã hủy", "Cancelled", "neutral"],
+    "hidden": ["Bị ẩn", "Hidden", "attention"]
+  },
+  "report": {
+    "new": ["Mới nhận", "New", "info"],
+    "processing": ["Đang xử lý", "In progress", "warning"],
+    "violation": ["Có vi phạm", "Violation found", "attention"],
+    "cleared": ["Không vi phạm", "No violation", "success"]
+  },
+  "overlay": {
+    "paused": ["Tạm dừng", "Paused", "warning"]
+  }
+}

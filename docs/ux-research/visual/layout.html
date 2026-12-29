@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Opportunity Hub · Persona &amp; Journey Map</title>
+<!-- /*LICENSE*/ -->
+<style>/*DS*/</style>
+<style>
+:root{
+ --ink:var(--oh-semantic-text-main);--paper:var(--oh-semantic-surface-panel);--wash:var(--oh-semantic-surface-page);
+ --blue:var(--oh-semantic-action-primary);--red:var(--oh-semantic-action-accent);--green:var(--oh-semantic-feedback-success-text);
+ --line:var(--oh-semantic-stroke-divider) solid var(--oh-semantic-border-divider);--r:var(--oh-semantic-radius-panel);
+ --xs:var(--oh-semantic-space-x4);--s:var(--oh-semantic-space-x8);--m:var(--oh-semantic-space-x12);--l:var(--oh-semantic-space-x16);
+ --xl:var(--oh-semantic-space-x20);--gap:var(--oh-semantic-space-x24);--inset:var(--oh-semantic-layout-desktop-inset);
+ --family:var(--oh-semantic-type-family),sans-serif;
+ --meta:var(--oh-semantic-type-meta-weight) var(--oh-semantic-type-meta-size)/var(--oh-semantic-type-meta-line) var(--family);
+ --label:var(--oh-semantic-type-label-weight) var(--oh-semantic-type-label-size)/var(--oh-semantic-type-label-line) var(--family);
+ --section:var(--oh-semantic-type-section-weight) var(--oh-semantic-type-section-size)/var(--oh-semantic-type-section-line) var(--family)
+}
+*{box-sizing:border-box}
+body,h1,h2,h3,p,figure,dl,dd{margin:0}
+body{background:var(--wash);color:var(--ink);font:var(--oh-semantic-type-body-weight) var(--oh-semantic-type-body-size)/var(--oh-semantic-type-body-line) var(--family);overflow-wrap:anywhere}
+.wrap{max-width:var(--oh-semantic-layout-max);margin:auto;padding-inline:var(--inset)}
+header{background:var(--paper);border-bottom:var(--line)}
+.bar,.brand,.tools,.sectionTitle,.who,.emotion,dt,.head,.stageTitle,.marker,summary{display:flex;align-items:center;gap:var(--s)}
+.bar,.sectionTitle,.head,.stageTitle{justify-content:space-between}
+.bar{min-height:calc(var(--oh-semantic-space-x64) + var(--m));flex-wrap:wrap;padding-block:var(--s)}
+.brand,h3{font:var(--section)}
+.brand svg{color:var(--red)}
+h1{font:var(--oh-semantic-type-page-weight) var(--oh-semantic-type-page-size)/var(--oh-semantic-type-page-line) var(--family)}
+.head{margin:var(--gap) 0 var(--l);flex-wrap:wrap}
+.note,footer,.code{font:var(--meta);color:var(--oh-semantic-text-secondary)}
+nav,.cards,.intro{display:grid;gap:var(--l)}
+nav{display:flex;flex-wrap:wrap;gap:var(--s);margin-bottom:var(--gap)}
+nav>*{flex:auto}
+.intro{grid-template-columns: 32fr 68fr;align-items:stretch}
+.bio,.plot,article{border-radius:var(--r);padding:var(--xl);background:var(--paper);border:var(--line);min-width:0}
+.bio{background:var(--ink);color:var(--oh-semantic-text-inverse);display:flex;flex-direction:column;gap:var(--m);justify-content:center;border:none}
+.who{gap:var(--l)}
+.portrait{width:calc(var(--oh-semantic-space-x64) + var(--gap));flex:none;border-radius:50%}
+.bio h2{font:var(--oh-semantic-type-page-weight) var(--oh-semantic-type-page-size)/var(--oh-semantic-type-page-line) var(--family)}
+.bio p{font:var(--meta);line-height:var(--oh-semantic-type-row-line)}
+.bio strong,.eyebrow,dt,.code,.num,.mood{font:var(--label)}
+.bio strong{color:var(--oh-semantic-accent-gold);display:block;margin-bottom:var(--xs);text-transform:uppercase}
+.bio .goal{border-top:var(--oh-semantic-stroke-divider) solid var(--blue);padding-top:var(--m)}
+.plot{display:flex;flex-direction:column;justify-content:space-between;gap:var(--m)}
+.sectionTitle{flex-wrap:wrap}
+.sectionTitle h2,.plot h2{font:var(--section)}
+.marker{font:var(--meta);background:var(--oh-semantic-feedback-attention-surface);border-radius:var(--oh-semantic-radius-control);padding:var(--m);color:var(--oh-semantic-text-error)}
+.marker b{flex:none}
+.chart{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));position:relative;isolation:isolate}
+.track{display:block;height:calc(2 * var(--oh-semantic-space-x64));position:relative}
+.curve{position:absolute;top:0;left:0;width:100%;height:calc(2 * var(--oh-semantic-space-x64));z-index:-1}
+.point{position:absolute;left:50%;top:var(--pos);transform:translate(-50%,-50%);display:grid;place-items:center;background:var(--paper);width:var(--oh-semantic-space-x32);height:var(--oh-semantic-space-x32);border-radius:50%;border:var(--oh-semantic-stroke-focus) solid var(--tone);color:var(--tone);font:var(--label)}
+.chart a{display:block;text-align:center;font:var(--label);text-decoration:none;color:var(--ink);border-radius:var(--oh-semantic-radius-control);padding-bottom:var(--xs)}
+.chart a:hover,.chart a:focus-visible{background:color-mix(in srgb,var(--oh-semantic-surface-selected) 45%,transparent)}
+.chart a:hover .step{text-decoration:underline}
+.mood{color:var(--tone);display:block;margin:var(--xs) 0}
+.step{display:block}
+a:focus-visible,summary:focus-visible,article:focus-visible{outline:var(--oh-semantic-stroke-focus) solid var(--oh-semantic-border-focus);outline-offset:var(--oh-semantic-offset-focus)}
+.details{margin:var(--gap) 0 var(--l)}
+.cards{grid-template-columns:repeat(3,minmax(0,1fr))}
+article{display:grid;grid-template-rows:subgrid;grid-row:span 4;row-gap:var(--m);scroll-margin-top:var(--gap);align-content:start}
+article:target{border-color:var(--oh-semantic-border-active);box-shadow:inset 0 var(--oh-semantic-stroke-selection) var(--oh-semantic-border-active)}
+.num{color:var(--blue);font:var(--section)}
+.stageTitle{flex-wrap:wrap;justify-content:flex-start}
+.code{display:block;margin-top:var(--xs)}
+.emotion{font:var(--label);padding:var(--xs) var(--s);background:var(--pale);color:var(--tone);border-radius:var(--oh-semantic-radius-badge);margin-left:auto}
+dt{color:var(--blue);margin-bottom:var(--xs)}
+dd{color:var(--oh-semantic-text-body);font:var(--meta);line-height:var(--oh-semantic-type-row-line)}
+dl+dl{padding-top:var(--m);border-top:var(--line)}
+.pain dt{color:var(--oh-semantic-text-error)}.idea dt{color:var(--green)}
+footer{padding-block:var(--gap)}
+#print{display:none}
+@media(max-width:1110px){
+ :root{--inset:var(--oh-semantic-layout-tablet-inset)}
+ .cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+ nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+ .intro{grid-template-columns: 36fr 64fr}
+ .bio,.plot{padding:var(--l)}
+}
+@media(max-width:820px){
+ :root{--inset:var(--oh-semantic-layout-mobile-inset)}
+ .intro,.cards{grid-template-columns:1fr}
+ nav{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .head{margin-top:var(--l)}
+ .chart a{display:grid;grid-template-columns:var(--oh-semantic-space-x40) 1fr auto;align-items:center;text-align:left;gap:var(--s);min-height:var(--oh-semantic-size-touch)}
+ .chart{grid-template-columns:1fr}
+ .track{height:100%}.point{top:50%}
+ .track:before{content:"";position:absolute;left:50%;height:100%;border-left:var(--line)}
+ .curve{display:none}.step{grid-row:1;grid-column:2}.mood{grid-column:3}
+ .marker{align-items:start;flex-wrap:wrap}
+ .bar{justify-content:center}
+ article{display:flex;flex-direction:column}
+}
+@media print{
+ @page{size:A3 landscape;margin:10mm}
+ body{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+ header,main{display:none}
+ #print{display:block}
+ .sheet{break-after:page}.sheet:last-child{break-after:auto}
+ .intro{grid-template-columns:32fr 68fr}
+ .cards{grid-template-columns:repeat(3,1fr)}
+ .sheet{zoom:0.88}
+}
+</style></head>
+<body><header><div class="wrap bar"><div class="brand"></div><div class="tools"></div></div></header>
+<main class="wrap"><div class="head"></div><nav></nav><div id="view"></div></main><div id="print"></div>
+<script>/*LIB*/</script>
+<script>
+const roles=/*DATA*/;
+
+
+const $=s=>document.querySelector(s),esc=OH.escape,icon=OH.icon;
+let lang=0,current;
+const t=(vi,en)=>lang?en:vi,txt=x=>esc(x[lang]),btn=(id,label,kind,props={})=>OH.render('Button',{id,label,kind,...props},t('vi','en'));
+function portrait(i){
+ const bg=['job','research','swap','activity','exchange','research'][i],ink='var(--ink)',skin='var(--oh-semantic-category-exchange-surface)',shirt=['var(--red)','var(--blue)','var(--green)','var(--blue)','var(--red)','var(--green)'][i];
+ const hair=['M29 51Q22 10 62 13Q98 12 91 57L80 40L59 27Q56 41 29 51','M29 49Q17 23 41 20Q62 4 92 24L88 50L77 33Q55 41 37 35Z','M27 59Q18 12 62 12Q97 13 92 57Q86 40 67 28Q57 44 27 48Z','M28 54Q20 15 59 15Q100 11 90 56L81 43L78 32L74 43H40L37 35Z','M27 59Q16 11 60 12Q101 13 92 62Q83 46 60 27Q53 39 27 59','M28 54Q16 15 52 16L79 9L76 17Q100 22 90 53L81 33Q61 40 39 34Z'][i];
+ return `<svg class="portrait" aria-hidden="true" viewBox="0 0 120 120"><rect width="120" height="120" fill="var(--oh-semantic-category-${bg}-surface)"/><circle cx="99" cy="23" r="10" fill="var(--oh-semantic-accent-gold)"/>
+ ${[0,2,4].includes(i)?`<rect x="26" y="23" width="68" height="83" rx="28" fill="${ink}"/>`:''}
+ ${i===3?`<circle cx="39" cy="19" r="17" fill="${ink}"/>`:''}
+ <path fill="${shirt}" d="M7 125Q9 89 50 85H70Q111 89 113 125Z"/>
+ <g fill="${skin}"><path d="M49 72H71V89L60 99L49 89Z"/><circle cx="32" cy="56" r="7"/><circle cx="88" cy="56" r="7"/><rect x="33" y="20" width="54" height="63" rx="27"/></g>
+ <path fill="${ink}" d="${hair}"/>
+ <g fill="${ink}"><circle cx="48" cy="54" r="2.4"/><circle cx="72" cy="54" r="2.4"/></g>
+ <g fill="none" stroke="${ink}" stroke-width="2" stroke-linecap="round"><path d="M54 68Q60 73 66 68"/>
+ ${[1,2,5].includes(i)?'<circle cx="47" cy="54" r="10"/><circle cx="73" cy="54" r="10"/><path d="M57 54h6"/>':''}</g>
+ <path fill="var(--paper)" d="M49 84L60 99L48 105L39 87ZM71 84L60 99L72 105L81 87Z"/></svg>`
+}
+function sheet(i,print=false){
+ const r=roles[i],st=r.stages,point=(s,j)=>[50+j*100,84-(s.level-1)*17];
+ const d=st.map((s,j)=>{const [x,y]=point(s,j);return j?`C${x-58} ${point(st[j-1],j-1)[1]} ${x-42} ${y} ${x} ${y}`:`M${x} ${y}`}).join(' ');
+ const tone=s=>{const a=['','attention','warning','info','success','success'][s.level];return `--tone:var(--oh-semantic-feedback-${a}-text);--pale:var(--oh-semantic-feedback-${a}-surface)`};
+ const id=j=>`${r.key}-${j+1}`,num=j=>'0'+(j+1);
+ const field=(cl,ic,label,text)=>`<dl class="${cl}"><dt>${icon(ic)}${label}</dt><dd>${esc(text)}</dd></dl>`;
+ return `<section class="sheet">${print?`<h1>Opportunity Hub · ${txt(r.role)}</h1>`:''}
+ <div class="intro"><section class="bio"><div class="who">${portrait(i)}<div><h2>${r.name}</h2>${txt(r.role)}</div></div>
+ <p>${txt(r.context)}</p><p class="goal"><strong>${t('Mục tiêu','Goal')}</strong>${txt(r.goal)}</p></section>
+ <figure class="plot"><figcaption class="sectionTitle"><h2>${t('Diễn biến cảm xúc','Emotional journey')}</h2><span class="note">${t('Dự đoán theo từng chặng','Hypothetical, by stage')}</span></figcaption>
+ <div class="chart"><svg aria-hidden="true" class="curve" viewBox="0 0 600 100" preserveAspectRatio="none"><defs><linearGradient id="fade${i}" x2="0" y2="1"><stop stop-color="var(--oh-semantic-surface-selected)"/><stop offset="1" stop-color="var(--paper)"/></linearGradient></defs>
+ <path d="M0 16H600M0 50H600M0 84H600" stroke="var(--oh-semantic-border-divider)" fill="none" stroke-dasharray="4 4"/>
+ <path d="${d}V100H50Z" fill="url(#fade${i})"/><path d="${d}" fill="none" stroke="var(--blue)" stroke-width="3" vector-effect="non-scaling-stroke"/></svg>
+ ${st.map((s,j)=>`<a href="#${id(j)}" style="${tone(s)};--pos:${point(s,j)[1]}%"><span class="track"><span class="point">${num(j)}</span></span><span class="mood">${esc(s.texts[lang][1])}</span><span class="step">${esc(s.texts[lang][0])}</span></a>`).join('')}</div>
+ <div class="marker">${icon('CircleAlert')}<b>${t('Chặng','Stage')} 0${r.low}</b><span>${txt(r.risk)}</span></div></figure></div>
+ <div class="sectionTitle details"><h2>${t('Hành trình của ','Journey of ')}${r.name}</h2>${print?'':`<span class="note">${t('Chọn một chặng trên biểu đồ để xem chi tiết.','Choose a stage in the chart to jump to its details.')}</span>`}</div>
+ <div class="cards">${st.map((s,j)=>{const [label,mood,action,pain,idea]=s.texts[lang];return `<article id="${id(j)}" tabindex="-1" style="${tone(s)}"><div><div class="stageTitle"><span class="num">${num(j)}</span><h3>${esc(label)}</h3><span class="emotion">${esc(mood)}</span></div><span class="code">${esc(lang?s.code.replace(' hoặc ',' or '):s.code)}</span></div>
+ ${field('act','Pointer',t('Hành vi','Behavior'),action)}${field('pain','CircleAlert',t('Điểm vướng','Pain point'),pain)}${field('idea','Telescope',t('Cơ hội cải tiến','Opportunity'),idea)}</article>`}).join('')}</div>
+ <footer>${t('Nguồn · Nghiên cứu UX Opportunity Hub, vòng 2. Nhân vật giả định. Độ cao trên biểu đồ minh họa mức thoải mái, chưa có dữ liệu khảo sát tại VinUni.','Source · Opportunity Hub UX research, round 2. Fictional personas. Chart height illustrates anticipated comfort, not survey data from VinUni.')}</footer></section>`;
+}
+function view(){
+ const key=location.hash.slice(1).split('-')[0],index=roles.findIndex(r=>r.key===key);
+ const i=index<0?0:index;
+ if(current===i)return;
+ current=i;
+ document.documentElement.lang=t('vi','en');
+ $('.brand').innerHTML=icon('Landmark')+'Opportunity Hub';
+ $('.tools').innerHTML=btn('language',t('EN','VI'),'text',{icon:'Globe'})+btn('paper',t('In 6 vai trò','Print all 6'),'outline',{icon:'FileText'});
+ $('.head').innerHTML=`<h1>${t('Chân dung và hành trình người dùng','Personas and journey maps')}</h1><span class="note">${t('Nghiên cứu UX · 6 vai trò · 36 chặng','UX research · 6 roles · 36 stages')}</span>`;
+ $('nav').setAttribute('aria-label',t('Vai trò','Roles'));
+ $('nav').innerHTML=roles.map((r,j)=>btn(r.key,r.role[lang],j===i?'secondary':'outline',{selected:j===i,icon:r.icon})).join('');
+ $('#view').innerHTML=sheet(i);
+}
+$('nav').onclick=e=>{const b=e.target.closest('button');if(!b)return;history.pushState(null,'','#'+b.id);view();document.getElementById(b.id).focus({preventScroll:true})};
+$('.tools').onclick=e=>{if(e.target.closest('#paper'))window.print();if(e.target.closest('#language')){lang=1-lang;current=null;view();$('#language').focus({preventScroll:true})}};
+window.addEventListener('hashchange',view);
+window.addEventListener('beforeprint',()=>{$('#print').innerHTML=roles.map((_,i)=>sheet(i,true).replaceAll('article id="','article id="print-')).join('')});
+window.addEventListener('afterprint',()=>{$('#print').replaceChildren()});
+view();
+
+</script></body></html>
